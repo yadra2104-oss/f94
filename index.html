@@ -1,0 +1,2446 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>БЖД на заняттях гімнастикою · Акробатичні вправи — онлайн-заняття (медколедж)</title>
+<meta name="description" content="Інтерактивне онлайн-заняття з фізичної культури: безпека життєдіяльності на гімнастиці, акробатичні вправи, розминка з таймером і відео, заминка, тест та конструктор інфографіки.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='12' cy='14' r='8' fill='none' stroke='%232B5CE6' stroke-width='3'/%3E%3Ccircle cx='21' cy='14' r='8' fill='none' stroke='%23E0369F' stroke-width='3'/%3E%3Cpath d='M4 27h24' stroke='%2320264D' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&family=Manrope:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#FAF6EF; --surface:#FFFFFF; --surface2:#F4EFE4; --overlay:#FFFDF8;
+  --ink:#20264D; --ink-soft:#5A607F; --line:#E6DECC; --scrim:rgba(32,38,77,.45);
+  --blue:#2B5CE6; --blue-deep:#1B3FAE; --violet:#7B4DFF; --magenta:#E0369F;
+  --amber:#F2A413; --red:#E5484D; --green:#12A66B; --teal:#0E9BB5;
+  --grad-main:linear-gradient(100deg,#2B5CE6,#7B4DFF 52%,#E0369F);
+  --grad-warm:linear-gradient(100deg,#E0369F,#F2A413);
+  --grad-cool:linear-gradient(100deg,#0E9BB5,#12A66B);
+  --sh-soft:0 12px 34px rgba(32,38,77,.09);
+  --sh-lift:0 18px 44px rgba(32,38,77,.14);
+  --r-lg:22px; --nav-h:72px;
+  --f-disp:'Unbounded','Manrope',system-ui,sans-serif;
+  --f-body:'Manrope',system-ui,sans-serif;
+  --f-mono:'JetBrains Mono',ui-monospace,monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{font-family:var(--f-body);background:var(--paper);color:var(--ink);font-size:16px;line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+::selection{background:rgba(123,77,255,.22)}
+::-webkit-scrollbar{width:12px;height:10px}
+::-webkit-scrollbar-track{background:var(--surface2)}
+::-webkit-scrollbar-thumb{background:linear-gradient(180deg,#2B5CE6,#7B4DFF,#E0369F);border-radius:8px;border:3px solid var(--surface2)}
+::-webkit-scrollbar-thumb:hover{background:linear-gradient(180deg,#1B3FAE,#E0369F)}
+*{scrollbar-width:thin;scrollbar-color:#7B4DFF var(--surface2)}
+.thin-scroll::-webkit-scrollbar{width:8px}
+.thin-scroll::-webkit-scrollbar-thumb{border-width:2px}
+button{font-family:inherit;color:inherit;background:none;border:none;cursor:pointer}
+input,select{font-family:inherit;color:inherit}
+a{color:var(--blue);text-decoration:none}
+img{max-width:100%;display:block}
+:focus-visible{outline:3px solid rgba(43,92,230,.5);outline-offset:2px;border-radius:6px}
+[id]{scroll-margin-top:calc(var(--nav-h) + 22px)}
+.container{max-width:1180px;margin:0 auto;padding:0 24px}
+.mono{font-family:var(--f-mono)}
+.ic{width:20px;height:20px;flex:none;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ic.fill{fill:currentColor;stroke:none}
+.bg-aurora{position:fixed;inset:-12%;z-index:-2;pointer-events:none}
+.blob{position:absolute;border-radius:50%;filter:blur(90px);opacity:.55}
+.blob.b1{width:46vw;height:46vw;left:-8%;top:-6%;background:rgba(43,92,230,.16);animation:drift1 26s ease-in-out infinite alternate}
+.blob.b2{width:38vw;height:38vw;right:-6%;top:22%;background:rgba(224,54,159,.13);animation:drift2 31s ease-in-out infinite alternate}
+.blob.b3{width:42vw;height:42vw;left:22%;bottom:-14%;background:rgba(242,164,19,.14);animation:drift3 24s ease-in-out infinite alternate}
+@keyframes drift1{to{transform:translate(9vw,7vh) scale(1.12)}}
+@keyframes drift2{to{transform:translate(-7vw,-6vh) scale(.9)}}
+@keyframes drift3{to{transform:translate(-8vw,-9vh) scale(1.15)}}
+.bg-grain{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.05;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.6'/%3E%3C/svg%3E")}
+#scrollBar{position:fixed;top:0;left:0;height:3px;width:0;background:var(--grad-main);z-index:120;border-radius:0 3px 3px 0}
+header{position:fixed;top:0;left:0;right:0;height:var(--nav-h);z-index:110;background:rgba(250,246,239,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line);transition:box-shadow .3s}
+header.scrolled{box-shadow:0 8px 28px rgba(32,38,77,.1)}
+.nav-wrap{max-width:1240px;margin:0 auto;height:100%;padding:0 20px;display:flex;align-items:center;gap:16px}
+.logo{display:flex;align-items:center;gap:10px;color:var(--ink);flex:none}
+.logo svg{width:34px;height:34px}
+.logo b{font-family:var(--f-disp);font-weight:700;font-size:13px;letter-spacing:.02em;line-height:1.15;display:block}
+.logo small{display:block;font-family:var(--f-mono);font-size:9.5px;color:var(--ink-soft);letter-spacing:.14em}
+.nav-links{display:flex;gap:2px;margin-left:auto}
+.nav-links a{position:relative;padding:9px 12px;font-weight:700;font-size:13.5px;color:var(--ink-soft);border-radius:10px;transition:.2s;white-space:nowrap}
+.nav-links a:hover{color:var(--ink);background:rgba(43,92,230,.07)}
+.nav-links a.act{color:var(--blue)}
+.nav-links a.act::after{content:"";position:absolute;left:12px;right:12px;bottom:3px;height:3px;border-radius:3px;background:var(--grad-main)}
+.nav-right{display:flex;align-items:center;gap:10px;margin-left:8px;flex:none}
+.ibtn{width:40px;height:40px;border-radius:12px;border:1.5px solid var(--line);background:var(--surface);display:inline-flex;align-items:center;justify-content:center;transition:.2s;color:var(--ink)}
+.ibtn:hover{border-color:var(--blue);color:var(--blue);transform:translateY(-1px)}
+.ibtn.off{color:var(--ink-soft);background:var(--surface2)}
+#soundBtn{width:auto;padding:0 12px;gap:7px;font-weight:700;font-size:12.5px}
+.prog-btn{display:flex;align-items:center;gap:8px;padding:6px 12px 6px 7px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);font-family:var(--f-mono);font-weight:700;font-size:12.5px;transition:.2s;white-space:nowrap}
+.prog-btn:hover{border-color:var(--violet);box-shadow:0 6px 16px rgba(123,77,255,.18)}
+.prog-btn svg{width:26px;height:26px;transform:rotate(-90deg)}
+.prog-btn .pr-bg{stroke:var(--line)}
+.prog-btn .pr-fg{stroke:url(#gradHdr);transition:stroke-dashoffset .6s cubic-bezier(.2,.7,.2,1)}
+#menuBtn{display:none}
+.mobile-menu{position:absolute;top:var(--nav-h);left:0;right:0;background:var(--overlay);border-bottom:1px solid var(--line);box-shadow:var(--sh-lift);padding:12px 20px 18px;display:none;flex-direction:column;gap:2px}
+.mobile-menu.open{display:flex}
+.mobile-menu a{padding:12px 14px;border-radius:12px;font-weight:700;color:var(--ink)}
+.mobile-menu a.act{background:rgba(43,92,230,.09);color:var(--blue)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:13px 22px;border-radius:999px;font-weight:800;font-size:14.5px;border:1.5px solid transparent;transition:transform .15s,box-shadow .2s,background .2s,color .2s;white-space:nowrap}
+.btn:active{transform:scale(.965)}
+.btn-primary{background:var(--grad-main);color:#fff;box-shadow:0 10px 26px rgba(43,92,230,.32)}
+.btn-primary:hover{box-shadow:0 14px 34px rgba(123,77,255,.42);transform:translateY(-2px)}
+.btn-ink{background:var(--ink);color:#fff}
+.btn-ink:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(32,38,77,.3)}
+.btn-ghost{background:var(--surface);border-color:var(--line);color:var(--ink)}
+.btn-ghost:hover{border-color:var(--blue);color:var(--blue);transform:translateY(-2px)}
+.btn-soft{background:rgba(43,92,230,.1);color:var(--blue-deep)}
+.btn-soft:hover{background:rgba(43,92,230,.16)}
+.btn-green{background:var(--grad-cool);color:#fff;box-shadow:0 10px 24px rgba(18,166,107,.3)}
+.btn-green:hover{transform:translateY(-2px)}
+.btn-sm{padding:9px 16px;font-size:13px}
+.btn[disabled]{opacity:.45;cursor:not-allowed;transform:none!important;box-shadow:none!important}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--sh-soft)}
+.chip{display:inline-flex;align-items:center;gap:7px;padding:7px 13px;border-radius:999px;font-size:12.5px;font-weight:800;border:1.5px solid var(--line);background:var(--surface)}
+.chip .ic{width:15px;height:15px}
+.tag{display:inline-flex;align-items:center;gap:8px;font-family:var(--f-mono);font-size:11px;font-weight:700;letter-spacing:.18em;color:var(--ink-soft);text-transform:uppercase}
+.tag::before{content:"";width:22px;height:3px;border-radius:3px;background:var(--grad-main)}
+section{padding:92px 0;position:relative}
+.sec-head{max-width:720px;margin-bottom:40px}
+.sec-head h2{font-family:var(--f-disp);font-weight:900;font-size:clamp(1.45rem,3.1vw,2.25rem);line-height:1.2;margin:14px 0 12px;letter-spacing:-.01em;overflow-wrap:break-word}
+.sec-head p{color:var(--ink-soft);font-size:15.5px}
+.tint-amber{background:radial-gradient(60% 50% at 85% 0%,rgba(242,164,19,.09),transparent 70%),radial-gradient(50% 40% at 0% 100%,rgba(229,72,77,.05),transparent 70%)}
+.tint-pink{background:radial-gradient(55% 45% at 10% 0%,rgba(224,54,159,.08),transparent 70%),radial-gradient(50% 45% at 100% 100%,rgba(123,77,255,.07),transparent 70%)}
+.tint-blue{background:radial-gradient(55% 45% at 90% 10%,rgba(43,92,230,.08),transparent 70%),radial-gradient(45% 40% at 0% 90%,rgba(14,155,181,.06),transparent 70%)}
+.tint-green{background:radial-gradient(55% 50% at 10% 0%,rgba(18,166,107,.08),transparent 70%),radial-gradient(50% 45% at 95% 90%,rgba(14,155,181,.07),transparent 70%)}
+.tint-violet{background:radial-gradient(55% 45% at 90% 0%,rgba(123,77,255,.09),transparent 70%),radial-gradient(45% 40% at 5% 95%,rgba(224,54,159,.06),transparent 70%)}
+.divider{display:block;width:100%;height:56px;margin:-28px 0}
+html.js .rv{opacity:0;transform:translateY(26px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+html.js .rv.in{opacity:1;transform:none}
+.stagger>*:nth-child(2){--d:.07s}.stagger>*:nth-child(3){--d:.14s}.stagger>*:nth-child(4){--d:.21s}
+.stagger>*:nth-child(5){--d:.28s}.stagger>*:nth-child(6){--d:.35s}.stagger>*:nth-child(7){--d:.42s}.stagger>*:nth-child(8){--d:.49s}
+#hero{padding:calc(var(--nav-h) + 58px) 0 70px;overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
+.hero-tag{display:inline-flex;align-items:center;gap:9px;padding:8px 15px;border-radius:999px;background:var(--surface);border:1.5px solid var(--line);font-family:var(--f-mono);font-size:11px;font-weight:700;letter-spacing:.14em;color:var(--blue-deep);box-shadow:var(--sh-soft)}
+.hero-tag .dot{width:8px;height:8px;border-radius:50%;background:var(--green);animation:blink 2s infinite}
+@keyframes blink{50%{opacity:.35}}
+h1{font-family:var(--f-disp);font-weight:900;font-size:clamp(1.9rem,4.6vw,3.35rem);line-height:1.14;letter-spacing:-.015em;margin:22px 0 8px;overflow-wrap:break-word}
+h1 .grad{background:var(--grad-main);-webkit-background-clip:text;background-clip:text;color:transparent}
+.h1-sub{display:block;font-size:clamp(1.05rem,2.3vw,1.55rem);font-weight:700;color:var(--magenta);margin-top:10px;letter-spacing:0}
+.lede{color:var(--ink-soft);font-size:16px;max-width:560px;margin:16px 0 22px}
+.hero-chips{display:flex;flex-wrap:wrap;gap:9px;margin-bottom:26px}
+.hero-chips .chip:nth-child(1){color:var(--blue-deep);border-color:rgba(43,92,230,.35);background:rgba(43,92,230,.06)}
+.hero-chips .chip:nth-child(2){color:#8a5a00;border-color:rgba(242,164,19,.45);background:rgba(242,164,19,.09)}
+.hero-chips .chip:nth-child(3){color:var(--magenta);border-color:rgba(224,54,159,.35);background:rgba(224,54,159,.06)}
+.hero-chips .chip:nth-child(4){color:#0a6d80;border-color:rgba(14,155,181,.4);background:rgba(14,155,181,.07)}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:22px}
+.hero-meta{font-size:13px;color:var(--ink-soft);display:flex;flex-wrap:wrap;gap:6px 16px}
+.hero-meta b{color:var(--ink)}
+.hero-art{position:relative}
+.art-card{position:relative;border-radius:28px;background:linear-gradient(150deg,#EDF2FF,#FBEFF8 55%,#FFF4E2);border:1.5px solid var(--line);box-shadow:var(--sh-lift);overflow:hidden}
+.art-card svg{display:block;width:100%;height:auto}
+.float-chip{position:absolute;display:flex;align-items:center;gap:9px;background:var(--overlay);border:1.5px solid var(--line);border-radius:14px;padding:10px 14px;font-weight:800;font-size:12.5px;box-shadow:var(--sh-lift);animation:floaty 5.5s ease-in-out infinite}
+.float-chip .ic{width:18px;height:18px}
+.fc1{top:-16px;left:-14px;color:var(--blue-deep)}
+.fc2{top:34%;right:-18px;color:var(--magenta);animation-delay:1.2s}
+.fc3{bottom:-16px;left:12%;color:#0a6d80;animation-delay:2.3s}
+@keyframes floaty{50%{transform:translateY(-9px)}}
+.scroll-hint{display:flex;align-items:center;gap:9px;margin-top:46px;color:var(--ink-soft);font-size:13px;font-weight:700}
+.scroll-hint .ic{animation:bob 1.6s infinite;transform:rotate(180deg)}
+@keyframes bob{50%{transform:rotate(180deg) translateY(-5px)}}
+.route{margin-top:56px}
+.route-head{display:flex;align-items:baseline;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:16px}
+.route-head h2{font-family:var(--f-disp);font-size:1.05rem;font-weight:700}
+.route-head span{font-size:12.5px;color:var(--ink-soft)}
+.route-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+.route-card{position:relative;display:flex;flex-direction:column;gap:8px;padding:16px 14px;border-radius:18px;background:var(--surface);border:1.5px solid var(--line);color:var(--ink);transition:.25s;box-shadow:var(--sh-soft)}
+.route-card:hover{transform:translateY(-4px);border-color:var(--blue);box-shadow:var(--sh-lift)}
+.route-card .rc-ic{width:38px;height:38px;border-radius:11px;display:flex;align-items:center;justify-content:center;background:rgba(43,92,230,.09);color:var(--blue)}
+.route-card b{font-size:13.5px;line-height:1.25}
+.route-card small{font-family:var(--f-mono);font-size:10.5px;color:var(--ink-soft)}
+.rc-status{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:800;color:var(--ink-soft)}
+.rc-status::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--line)}
+.route-card.done{border-color:rgba(18,166,107,.5)}
+.route-card.done .rc-ic{background:rgba(18,166,107,.12);color:var(--green)}
+.route-card.done .rc-status{color:var(--green)}
+.route-card.done .rc-status::before{background:var(--green)}
+.route-card:nth-child(2) .rc-ic{background:rgba(224,54,159,.1);color:var(--magenta)}
+.route-card:nth-child(3) .rc-ic{background:rgba(123,77,255,.1);color:var(--violet)}
+.route-card:nth-child(4) .rc-ic{background:rgba(14,155,181,.1);color:var(--teal)}
+.route-card:nth-child(5) .rc-ic{background:rgba(242,164,19,.13);color:#b07500}
+.route-card:nth-child(6) .rc-ic{background:rgba(229,72,77,.1);color:var(--red)}
+.checklist-card{padding:26px 28px;border-left:6px solid var(--amber);margin-bottom:36px;background:linear-gradient(120deg,#FFFDF6,#FFF7E6)}
+.checklist-card.ok{border-left-color:var(--green);background:linear-gradient(120deg,#F6FDF9,#EFFBF3)}
+.ck-top{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:6px}
+.ck-top .ic{width:26px;height:26px;color:#b07500}
+.checklist-card.ok .ck-top .ic{color:var(--green)}
+.ck-top h3{font-family:var(--f-disp);font-size:1.02rem;font-weight:700;flex:1;min-width:200px}
+.ck-count{font-family:var(--f-mono);font-weight:700;font-size:13px;padding:5px 12px;border-radius:999px;background:rgba(242,164,19,.15);color:#8a5a00}
+.checklist-card.ok .ck-count{background:rgba(18,166,107,.14);color:#0b7a4e}
+.ck-sub{font-size:13.5px;color:var(--ink-soft);margin-bottom:16px}
+.ck-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ck-item{display:flex;align-items:flex-start;gap:11px;padding:12px 14px;border-radius:13px;background:var(--surface);border:1.5px solid var(--line);cursor:pointer;transition:.2s;font-size:13.5px;font-weight:600}
+.ck-item:hover{border-color:var(--amber)}
+.ck-item input{position:absolute;opacity:0;pointer-events:none}
+.ck-box{flex:none;width:22px;height:22px;border-radius:7px;border:2px solid var(--line);display:flex;align-items:center;justify-content:center;transition:.2s;margin-top:1px;background:var(--surface)}
+.ck-box .ic{width:14px;height:14px;color:#fff;opacity:0;transform:scale(.4);transition:.2s}
+.ck-item input:checked ~ .ck-box{background:var(--green);border-color:var(--green)}
+.ck-item input:checked ~ .ck-box .ic{opacity:1;transform:scale(1)}
+.ck-item.checked{border-color:rgba(18,166,107,.45);background:#F4FCF8}
+.ck-note{margin-top:14px;font-size:13px;font-weight:700;color:#8a5a00;display:flex;gap:8px;align-items:center}
+.checklist-card.ok .ck-note{color:#0b7a4e}
+.rules-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:36px}
+.flip{perspective:1100px;height:262px;cursor:pointer}
+.flip-in{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .65s cubic-bezier(.3,.8,.3,1)}
+.flip.flipped .flip-in{transform:rotateY(180deg)}
+.flip-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:20px;padding:22px;border:1.5px solid var(--line);background:var(--surface);box-shadow:var(--sh-soft);display:flex;flex-direction:column}
+.flip-front .ff-ic{width:46px;height:46px;border-radius:13px;display:flex;align-items:center;justify-content:center;background:rgba(43,92,230,.1);color:var(--acc);margin-bottom:14px}
+.flip-front .ff-ic .ic{width:24px;height:24px}
+.flip-front b{font-size:15.5px;font-weight:800;line-height:1.3;margin-bottom:8px}
+.flip-front p{font-size:13px;color:var(--ink-soft);flex:1}
+.flip-hint{font-size:11.5px;font-weight:800;color:var(--acc);display:flex;align-items:center;gap:6px}
+.flip-back{transform:rotateY(180deg);background:#FBFAF6;border-color:var(--acc);overflow-y:auto}
+.flip-back b{font-size:13px;color:var(--acc);display:block;margin-bottom:8px;font-family:var(--f-mono);letter-spacing:.08em;text-transform:uppercase}
+.flip-back ul{list-style:none;display:flex;flex-direction:column;gap:8px}
+.flip-back li{font-size:12.8px;line-height:1.45;padding-left:16px;position:relative}
+.flip-back li::before{content:"";position:absolute;left:0;top:7px;width:7px;height:7px;border-radius:50%;background:var(--acc)}
+.stop-banner{display:flex;gap:20px;align-items:center;padding:24px 28px;border-radius:20px;background:linear-gradient(110deg,#FFF3F3,#FFE9E4);border:1.5px solid rgba(229,72,77,.4);margin-bottom:36px;flex-wrap:wrap}
+.stop-ic{flex:none;width:58px;height:58px;border-radius:16px;background:var(--red);color:#fff;display:flex;align-items:center;justify-content:center;animation:stopPulse 2.2s infinite}
+.stop-ic .ic{width:30px;height:30px}
+@keyframes stopPulse{50%{box-shadow:0 0 0 12px rgba(229,72,77,.12)}}
+.stop-banner h3{font-family:var(--f-disp);font-size:1rem;color:var(--red);margin-bottom:4px}
+.stop-banner p{font-size:13.5px;color:#7a3a3d;max-width:520px}
+.stop-steps{display:flex;gap:8px;flex-wrap:wrap;margin-left:auto}
+.stop-steps span{background:#fff;border:1.5px solid rgba(229,72,77,.35);color:var(--red);font-weight:800;font-size:12px;padding:7px 12px;border-radius:999px}
+.fa-card{padding:26px 28px}
+.fa-card h3{font-family:var(--f-disp);font-size:1.02rem;font-weight:700;margin-bottom:4px}
+.fa-card>p{font-size:13.5px;color:var(--ink-soft);margin-bottom:18px}
+.fa-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.fa-tab{padding:9px 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);font-weight:800;font-size:13px;transition:.2s}
+.fa-tab:hover{border-color:var(--teal)}
+.fa-tab.act{background:var(--teal);border-color:var(--teal);color:#fff;box-shadow:0 8px 18px rgba(14,155,181,.3)}
+.fa-panel{animation:fadeUp .35s ease}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}}
+.fa-cols{display:grid;grid-template-columns:1.2fr .8fr;gap:20px}
+.fa-steps{list-style:none;counter-reset:fa;display:flex;flex-direction:column;gap:9px}
+.fa-steps li{counter-increment:fa;display:flex;gap:12px;font-size:13.8px;align-items:flex-start}
+.fa-steps li::before{content:counter(fa);flex:none;width:24px;height:24px;border-radius:8px;background:rgba(14,155,181,.12);color:#0a6d80;font-family:var(--f-mono);font-weight:700;font-size:12px;display:flex;align-items:center;justify-content:center;margin-top:1px}
+.fa-no{background:#FFF4F4;border:1.5px solid rgba(229,72,77,.3);border-radius:14px;padding:14px 16px;font-size:13px;margin-bottom:12px}
+.fa-no b{color:var(--red);display:flex;align-items:center;gap:7px;margin-bottom:6px;font-size:12.5px}
+.fa-103{background:#F0FAF6;border:1.5px solid rgba(18,166,107,.35);border-radius:14px;padding:14px 16px;font-size:13px}
+.fa-103 b{color:#0b7a4e;display:flex;align-items:center;gap:7px;margin-bottom:6px;font-size:12.5px}
+.warm-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:24px;align-items:start}
+.player{padding:26px 28px}
+.gate-bar{display:flex;align-items:center;gap:10px;padding:11px 15px;border-radius:13px;background:rgba(242,164,19,.13);border:1.5px solid rgba(242,164,19,.4);font-size:13px;font-weight:700;color:#8a5a00;margin-bottom:20px}
+.gate-bar.ok{background:rgba(18,166,107,.1);border-color:rgba(18,166,107,.4);color:#0b7a4e}
+.gate-bar a{color:inherit;text-decoration:underline}
+.player-top{display:flex;gap:26px;align-items:center;margin-bottom:18px}
+.fig-wrap{flex:none;width:168px;background:linear-gradient(160deg,#F2F6FF,#FBEFF8);border:1.5px solid var(--line);border-radius:18px;padding:8px 6px 2px}
+.fig{width:100%;height:auto;display:block}
+.fig g{transform-box:view-box}
+.fig .aL,.fig .aR{transform-origin:100px 84px}
+.fig .lL,.fig .lR{transform-origin:100px 140px}
+.fig .upper{transform-origin:100px 140px}
+.fig .head{transform-origin:100px 68px}
+.fig .all{transform-origin:100px 218px}
+.fig.idle .all{animation:breathe 3s ease-in-out infinite}
+@keyframes breathe{50%{transform:scaleY(1.02)}}
+.fig.ex-head .head{animation:neckTilt 1.7s ease-in-out infinite}
+@keyframes neckTilt{0%,100%{transform:rotate(0)}25%{transform:rotate(14deg)}75%{transform:rotate(-14deg)}}
+.fig.ex-shoulders .aL{animation:shrugL 1.4s ease-in-out infinite}
+.fig.ex-shoulders .aR{animation:shrugR 1.4s ease-in-out infinite}
+.fig.ex-shoulders .upper{animation:shoulderBob 1.4s ease-in-out infinite}
+@keyframes shrugL{50%{transform:rotate(-26deg)}}
+@keyframes shrugR{50%{transform:rotate(26deg)}}
+@keyframes shoulderBob{50%{transform:translateY(-6px)}}
+.fig.ex-arms .aL{animation:windL 1.5s linear infinite}
+.fig.ex-arms .aR{animation:windR 1.5s linear infinite}
+@keyframes windL{to{transform:rotate(360deg)}}
+@keyframes windR{to{transform:rotate(-360deg)}}
+.fig.ex-bend .upper{animation:sideBend 2.1s ease-in-out infinite}
+@keyframes sideBend{0%,100%{transform:rotate(0)}25%{transform:rotate(26deg)}75%{transform:rotate(-26deg)}}
+.fig.ex-hips .upper{animation:hipTwist 1.8s ease-in-out infinite}
+.fig.ex-hips .all{animation:hipShift 1.8s ease-in-out infinite}
+@keyframes hipTwist{0%,100%{transform:rotate(9deg)}50%{transform:rotate(-9deg)}}
+@keyframes hipShift{0%,100%{transform:translateX(-5px)}50%{transform:translateX(5px)}}
+.fig.ex-lunge .lL{animation:lungeL 1.6s ease-in-out infinite}
+.fig.ex-lunge .lR{animation:lungeR 1.6s ease-in-out infinite}
+.fig.ex-lunge .all{animation:dipY 1.6s ease-in-out infinite}
+@keyframes lungeL{50%{transform:rotate(26deg)}}
+@keyframes lungeR{50%{transform:rotate(-26deg)}}
+@keyframes dipY{50%{transform:translateY(12px)}}
+.fig.ex-squat .all{animation:squat 1.8s ease-in-out infinite}
+.fig.ex-squat .aL{animation:sqArmL 1.8s ease-in-out infinite}
+.fig.ex-squat .aR{animation:sqArmR 1.8s ease-in-out infinite}
+@keyframes squat{50%{transform:scaleY(.8)}}
+@keyframes sqArmL{50%{transform:rotate(72deg)}}
+@keyframes sqArmR{50%{transform:rotate(-72deg)}}
+.fig.ex-jacks .all{animation:jackJump .9s ease-in-out infinite}
+.fig.ex-jacks .aL{animation:jackAL .9s ease-in-out infinite}
+.fig.ex-jacks .aR{animation:jackAR .9s ease-in-out infinite}
+.fig.ex-jacks .lL{animation:jackLL .9s ease-in-out infinite}
+.fig.ex-jacks .lR{animation:jackLR .9s ease-in-out infinite}
+@keyframes jackJump{50%{transform:translateY(-16px)}}
+@keyframes jackAL{0%,100%{transform:rotate(6deg)}50%{transform:rotate(118deg)}}
+@keyframes jackAR{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(-118deg)}}
+@keyframes jackLL{50%{transform:rotate(13deg)}}
+@keyframes jackLR{50%{transform:rotate(-13deg)}}
+.fig.paused g{animation-play-state:paused}
+.ring-wrap{position:relative;flex:none;width:196px;height:196px}
+.ring-wrap svg{width:100%;height:100%}
+.ring-bg{stroke:var(--surface2)}
+.ring-fg{stroke:url(#gradRing);transition:stroke-dashoffset .18s linear}
+.ring-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.ring-center .time{font-family:var(--f-mono);font-weight:700;font-size:40px;line-height:1}
+.ring-center .ph{font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft)}
+.player-info{flex:1;min-width:200px}
+.p-phase{font-family:var(--f-mono);font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--magenta);margin-bottom:6px}
+.p-name{font-family:var(--f-disp);font-weight:700;font-size:1.12rem;line-height:1.25;margin-bottom:8px;min-height:2.4em}
+.p-cue{font-size:13px;color:var(--ink-soft);margin-bottom:14px;min-height:2.6em}
+.p-meta{display:flex;justify-content:space-between;font-family:var(--f-mono);font-size:11.5px;font-weight:700;color:var(--ink-soft);margin-bottom:6px}
+.p-bar{height:8px;border-radius:6px;background:var(--surface2);overflow:hidden}
+.p-bar i{display:block;height:100%;width:0;background:var(--grad-warm);border-radius:6px;transition:width .2s linear}
+.player-ctrl{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 6px}
+.done-banner{display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:14px;background:linear-gradient(110deg,#F0FBF6,#EAF9F1);border:1.5px solid rgba(18,166,107,.45);margin-top:14px;font-size:13.5px;font-weight:700;color:#0b7a4e;animation:fadeUp .4s ease;flex-wrap:wrap}
+.done-banner .ic{color:var(--green);width:24px;height:24px}
+.done-banner a{margin-left:auto}
+.ex-list{margin-top:18px;display:flex;flex-direction:column;gap:7px}
+.ex-row{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:10px 13px;border-radius:13px;border:1.5px solid var(--line);background:var(--surface);transition:.2s}
+.ex-row:hover{border-color:var(--magenta);transform:translateX(3px)}
+.ex-num{flex:none;width:27px;height:27px;border-radius:9px;background:var(--surface2);font-family:var(--f-mono);font-weight:700;font-size:12px;display:flex;align-items:center;justify-content:center;color:var(--ink-soft)}
+.ex-info{flex:1;min-width:0}
+.ex-info b{display:block;font-size:13.5px;line-height:1.3}
+.ex-info small{font-size:11.5px;color:var(--ink-soft)}
+.ex-dur{font-family:var(--f-mono);font-size:12px;font-weight:700;color:var(--ink-soft)}
+.ex-state{width:20px;height:20px;color:var(--line)}
+.ex-row.cur{border-color:var(--magenta);background:rgba(224,54,159,.05);box-shadow:0 6px 16px rgba(224,54,159,.12)}
+.ex-row.cur .ex-num{background:var(--grad-warm);color:#fff}
+.ex-row.done .ex-num{background:rgba(18,166,107,.14);color:var(--green)}
+.ex-row.done .ex-state{color:var(--green)}
+.alt-check{display:flex;align-items:center;gap:10px;margin-top:16px;font-size:13px;font-weight:700;color:var(--ink-soft);cursor:pointer}
+.alt-check input{width:18px;height:18px;accent-color:var(--green);cursor:pointer;flex:none}
+.alt-check input:disabled{cursor:not-allowed}
+.warm-side{position:sticky;top:calc(var(--nav-h) + 20px);display:flex;flex-direction:column;gap:18px}
+.video-card{overflow:hidden}
+.vc-head{display:flex;align-items:center;gap:10px;padding:16px 20px 12px}
+.vc-head .ic{color:var(--red);width:24px;height:24px}
+.vc-head b{font-size:14.5px}
+.vc-head small{display:block;font-size:11.5px;color:var(--ink-soft);font-weight:600}
+.yt-facade{position:relative;aspect-ratio:16/9;background:linear-gradient(130deg,#2B5CE6,#7B4DFF 55%,#E0369F);cursor:pointer;overflow:hidden}
+.yt-facade img{width:100%;height:100%;object-fit:cover;opacity:.92;transition:.4s}
+.yt-facade:hover img{transform:scale(1.04);opacity:1}
+.yt-facade iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.yt-play{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+.yt-play span{width:66px;height:66px;border-radius:50%;background:rgba(255,255,255,.94);display:flex;align-items:center;justify-content:center;color:var(--red);box-shadow:0 12px 34px rgba(32,38,77,.35);transition:.25s}
+.yt-facade:hover .yt-play span{transform:scale(1.12);background:#fff}
+.yt-play .ic{width:28px;height:28px;margin-left:3px}
+.yt-badge{position:absolute;left:12px;bottom:12px;background:rgba(32,38,77,.78);color:#fff;font-size:11px;font-weight:800;padding:5px 11px;border-radius:999px;backdrop-filter:blur(4px)}
+.vc-links{display:flex;gap:9px;padding:14px 20px 18px;flex-wrap:wrap}
+.vc-note{padding:0 20px 16px;font-size:12px;color:var(--ink-soft)}
+.why-card{padding:20px 22px}
+.why-card h4{font-family:var(--f-disp);font-size:.9rem;font-weight:700;margin-bottom:12px}
+.why-list{display:flex;flex-direction:column;gap:10px}
+.why-list div{display:flex;gap:11px;font-size:13px;align-items:flex-start}
+.why-list .ic{width:18px;height:18px;margin-top:2px}
+.why-list b{display:block;font-size:13px}
+.why-list small{color:var(--ink-soft);font-size:12px}
+.acro-warn{display:flex;gap:14px;align-items:center;padding:16px 20px;border-radius:16px;background:linear-gradient(110deg,#FFF6E8,#FFF1E0);border:1.5px solid rgba(242,164,19,.5);margin-bottom:26px;font-size:13.5px;font-weight:600}
+.acro-warn .ic{flex:none;width:26px;height:26px;color:#b07500}
+.acro-grid{display:grid;grid-template-columns:320px 1fr;gap:22px;align-items:start}
+.acro-side{position:sticky;top:calc(var(--nav-h) + 20px)}
+.acro-count{font-family:var(--f-mono);font-size:12px;font-weight:700;color:var(--ink-soft);padding:0 4px 10px;display:flex;justify-content:space-between;align-items:baseline}
+.acro-count b{color:var(--violet);font-size:14px}
+.acro-list{display:flex;flex-direction:column;gap:8px}
+.acro-item{display:flex;align-items:center;gap:12px;padding:13px 15px;border-radius:15px;border:1.5px solid var(--line);background:var(--surface);text-align:left;transition:.2s;width:100%}
+.acro-item:hover{border-color:var(--violet);transform:translateX(3px)}
+.acro-item.act{border-color:var(--violet);background:rgba(123,77,255,.06);box-shadow:0 8px 20px rgba(123,77,255,.14)}
+.ai-num{flex:none;width:30px;height:30px;border-radius:10px;background:var(--surface2);font-family:var(--f-mono);font-weight:700;font-size:12.5px;display:flex;align-items:center;justify-content:center;color:var(--ink-soft)}
+.acro-item.act .ai-num{background:var(--grad-main);color:#fff}
+.ai-body{flex:1;min-width:0}
+.ai-body b{display:block;font-size:13.5px;line-height:1.25}
+.ai-dots{display:flex;gap:3px;margin-top:4px}
+.ai-dots i{width:6px;height:6px;border-radius:50%;background:var(--line)}
+.ai-dots i.on{background:var(--amber)}
+.ai-check{flex:none;width:22px;height:22px;border-radius:50%;border:2px solid var(--line);display:flex;align-items:center;justify-content:center;color:#fff;transition:.2s}
+.ai-check .ic{width:12px;height:12px;opacity:0}
+.acro-item.studied .ai-check{background:var(--green);border-color:var(--green)}
+.acro-item.studied .ai-check .ic{opacity:1}
+.acro-detail{padding:28px 30px}
+.ad-top{display:flex;align-items:flex-start;gap:14px;flex-wrap:wrap;margin-bottom:6px}
+.ad-top h3{font-family:var(--f-disp);font-weight:700;font-size:1.3rem;flex:1;min-width:220px;line-height:1.25}
+.ad-nav{display:flex;gap:8px}
+.ad-badges{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.badge{font-size:11.5px;font-weight:800;padding:5px 12px;border-radius:999px}
+.badge.home{background:rgba(18,166,107,.12);color:#0b7a4e}
+.badge.gym{background:rgba(229,72,77,.12);color:var(--red)}
+.badge.lvl{background:rgba(242,164,19,.15);color:#8a5a00}
+.ad-intro{font-size:14px;color:var(--ink-soft);margin-bottom:18px}
+.ad-tabs{display:inline-flex;gap:4px;background:var(--surface2);padding:4px;border-radius:999px;margin-bottom:18px;flex-wrap:wrap}
+.ad-tab{padding:8px 16px;border-radius:999px;font-weight:800;font-size:12.5px;color:var(--ink-soft);transition:.2s}
+.ad-tab.act{background:var(--surface);color:var(--ink);box-shadow:0 4px 12px rgba(32,38,77,.12)}
+.ad-body{min-height:220px;animation:fadeUp .3s ease}
+.steps{list-style:none;counter-reset:st;display:flex;flex-direction:column;gap:11px}
+.steps li{counter-increment:st;display:flex;gap:13px;font-size:14px;align-items:flex-start}
+.steps li::before{content:counter(st);flex:none;width:27px;height:27px;border-radius:9px;background:var(--grad-main);color:#fff;font-family:var(--f-mono);font-weight:700;font-size:12.5px;display:flex;align-items:center;justify-content:center;margin-top:1px}
+.miss-list,.spot-list{list-style:none;display:flex;flex-direction:column;gap:11px}
+.miss-list li,.spot-list li{display:flex;gap:11px;font-size:14px;align-items:flex-start}
+.miss-list .ic{flex:none;color:var(--red);margin-top:2px}
+.spot-list .ic{flex:none;color:var(--blue);margin-top:2px}
+.ad-med{display:flex;gap:11px;margin-top:18px;padding:13px 16px;border-radius:13px;background:rgba(242,164,19,.1);border:1.5px solid rgba(242,164,19,.4);font-size:13px}
+.ad-med .ic{flex:none;color:#b07500;margin-top:1px}
+.ad-med b{color:#8a5a00}
+.ad-foot{display:flex;align-items:center;gap:12px;margin-top:20px;flex-wrap:wrap}
+.btn-studied{background:var(--surface);border:1.5px solid var(--line);color:var(--ink)}
+.btn-studied.on{background:var(--grad-cool);border-color:transparent;color:#fff;box-shadow:0 8px 20px rgba(18,166,107,.3)}
+.ad-hint{font-size:12px;color:var(--ink-soft)}
+.pulse-card{margin-top:26px;padding:26px 28px}
+.pulse-head{display:flex;align-items:center;gap:12px;margin-bottom:4px}
+.pulse-head .ic{width:26px;height:26px;color:var(--red)}
+.pulse-head h3{font-family:var(--f-disp);font-size:1.02rem;font-weight:700}
+.pulse-card>p{font-size:13.5px;color:var(--ink-soft);margin-bottom:18px}
+.age-row{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:20px}
+.age-row label{font-weight:800;font-size:13.5px}
+.age-row input[type=range]{flex:1;min-width:160px}
+.hr-max{font-family:var(--f-mono);font-weight:700;font-size:14px;background:rgba(43,92,230,.08);color:var(--blue-deep);padding:7px 14px;border-radius:999px}
+.zone-rows{display:flex;flex-direction:column;gap:10px;margin-bottom:20px}
+.zone-row{display:grid;grid-template-columns:130px 1fr 120px;gap:12px;align-items:center;font-size:12.5px}
+.zone-row .zl{font-weight:800;display:flex;align-items:center;gap:7px}
+.zone-row .zl i{width:10px;height:10px;border-radius:3px;flex:none}
+.zone-track{position:relative;height:14px;border-radius:7px;background:var(--surface2);overflow:hidden}
+.zone-track i{position:absolute;top:0;bottom:0;border-radius:7px;transition:.3s}
+.zone-row .zr{font-family:var(--f-mono);font-weight:700;font-size:12px;text-align:right;color:var(--ink-soft)}
+.pul-calc{display:flex;gap:14px;align-items:center;flex-wrap:wrap;padding-top:18px;border-top:1.5px dashed var(--line)}
+.pul-calc label{font-size:13px;font-weight:800}
+.pul-calc input{width:86px;padding:10px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--surface);font-family:var(--f-mono);font-weight:700;font-size:15px;text-align:center}
+.pul-calc input:focus{border-color:var(--blue);outline:none}
+.pul-result{font-family:var(--f-mono);font-weight:700;font-size:15px}
+.pul-verdict{font-size:12.5px;font-weight:800;padding:7px 14px;border-radius:999px}
+.pul-advice{width:100%;font-size:12.5px;color:var(--ink-soft)}
+input[type=range]{-webkit-appearance:none;appearance:none;height:6px;border-radius:6px;background:linear-gradient(90deg,#2B5CE6,#E0369F);outline-offset:4px}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:19px;height:19px;border-radius:50%;background:#fff;border:3.5px solid var(--blue);box-shadow:0 3px 9px rgba(32,38,77,.25);cursor:pointer;transition:.15s}
+input[type=range]::-webkit-slider-thumb:hover{transform:scale(1.15);border-color:var(--magenta)}
+input[type=range]::-moz-range-thumb{width:15px;height:15px;border-radius:50%;background:#fff;border:3.5px solid var(--blue);cursor:pointer}
+.cool-grid{display:grid;grid-template-columns:.95fr 1.05fr;gap:24px;align-items:start}
+.breath-card{padding:28px;text-align:center}
+.breath-card h3{font-family:var(--f-disp);font-size:1.05rem;font-weight:700;margin-bottom:4px}
+.breath-card>p{font-size:13px;color:var(--ink-soft);margin-bottom:10px}
+.br-stage{position:relative;width:250px;height:250px;margin:12px auto 16px}
+.br-dash{position:absolute;inset:0;border-radius:50%;border:2px dashed rgba(14,155,181,.4)}
+.br-circle{position:absolute;inset:26px;border-radius:50%;background:radial-gradient(circle at 34% 30%,#5FD4E8,#0E9BB5 60%,#12A66B);box-shadow:0 16px 44px rgba(14,155,181,.4);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;will-change:transform}
+.br-circle .bp{font-weight:800;font-size:17px;letter-spacing:.04em}
+.br-circle .bc{font-family:var(--f-mono);font-weight:700;font-size:38px;line-height:1.1}
+.br-cycles{display:flex;justify-content:center;gap:8px;margin-bottom:16px}
+.br-cycles i{width:11px;height:11px;border-radius:50%;background:var(--line);transition:.3s}
+.br-cycles i.on{background:var(--grad-cool);transform:scale(1.15)}
+.br-meta{font-family:var(--f-mono);font-size:11.5px;font-weight:700;color:var(--ink-soft);margin-bottom:16px}
+.cool-side{display:flex;flex-direction:column;gap:18px}
+.stretch-card{padding:22px 24px}
+.stretch-card h4{font-family:var(--f-disp);font-size:.92rem;font-weight:700;margin-bottom:14px}
+.stretch-list{display:flex;flex-direction:column;gap:9px}
+.stretch-row{display:flex;align-items:center;gap:12px;padding:11px 14px;border-radius:13px;background:var(--surface2);font-size:13.5px}
+.stretch-row .ic{color:var(--teal);flex:none}
+.stretch-row b{flex:1;font-size:13.5px}
+.stretch-row small{display:block;color:var(--ink-soft);font-size:11.5px;font-weight:600}
+.stretch-row .dur{font-family:var(--f-mono);font-weight:700;font-size:11.5px;color:#0a6d80;background:rgba(14,155,181,.12);padding:4px 10px;border-radius:999px;flex:none}
+.quiz-card{max-width:780px;margin:0 auto;padding:32px 34px;position:relative;overflow:hidden}
+.quiz-card::before{content:"";position:absolute;top:0;left:0;right:0;height:6px;background:var(--grad-main)}
+.quiz-intro{text-align:center;padding:14px 0 6px}
+.qi-ic{width:66px;height:66px;margin:0 auto 16px;border-radius:20px;background:var(--grad-main);color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 14px 34px rgba(123,77,255,.35)}
+.qi-ic .ic{width:32px;height:32px}
+.quiz-intro h3{font-family:var(--f-disp);font-size:1.25rem;font-weight:700;margin-bottom:8px}
+.quiz-intro p{font-size:14px;color:var(--ink-soft);max-width:460px;margin:0 auto 18px}
+.qi-chips{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin-bottom:22px}
+.q-top{display:flex;align-items:center;gap:14px;margin-bottom:10px;flex-wrap:wrap}
+.q-top .qn{font-family:var(--f-mono);font-weight:700;font-size:13px}
+.q-score{margin-left:auto;font-family:var(--f-mono);font-weight:700;font-size:13px;color:var(--green)}
+.q-dots{display:flex;gap:5px;margin-bottom:18px}
+.q-dots i{flex:1;height:6px;border-radius:4px;background:var(--surface2);transition:.3s}
+.q-dots i.ok{background:var(--green)}
+.q-dots i.bad{background:var(--red)}
+.q-dots i.cur{background:var(--grad-main)}
+.q-text{font-size:17.5px;font-weight:800;line-height:1.4;margin-bottom:20px}
+.q-opts{display:flex;flex-direction:column;gap:10px}
+.q-opt{display:flex;gap:13px;align-items:flex-start;text-align:left;padding:14px 16px;border-radius:15px;border:1.5px solid var(--line);background:var(--surface);font-size:14px;font-weight:600;transition:.18s;width:100%}
+.q-opt:hover:not([disabled]){border-color:var(--violet);background:rgba(123,77,255,.04);transform:translateX(4px)}
+.q-opt .ql{flex:none;width:28px;height:28px;border-radius:9px;background:var(--surface2);font-family:var(--f-mono);font-weight:700;font-size:12.5px;display:flex;align-items:center;justify-content:center;color:var(--ink-soft)}
+.q-opt.ok{border-color:var(--green);background:rgba(18,166,107,.08);animation:popOk .4s ease}
+.q-opt.ok .ql{background:var(--green);color:#fff}
+.q-opt.bad{border-color:var(--red);background:rgba(229,72,77,.07);animation:shake .4s ease}
+.q-opt.bad .ql{background:var(--red);color:#fff}
+.q-opt[disabled]{cursor:default;opacity:.75}
+.q-opt.ok[disabled],.q-opt.bad[disabled]{opacity:1}
+@keyframes popOk{40%{transform:scale(1.02)}}
+@keyframes shake{20%,60%{transform:translateX(-5px)}40%,80%{transform:translateX(5px)}}
+.q-why{display:flex;gap:12px;margin-top:16px;padding:14px 16px;border-radius:14px;font-size:13.5px;animation:fadeUp .35s ease}
+.q-why.ok{background:rgba(18,166,107,.09);border:1.5px solid rgba(18,166,107,.4)}
+.q-why.bad{background:rgba(229,72,77,.07);border:1.5px solid rgba(229,72,77,.35)}
+.q-why .ic{flex:none;margin-top:1px}
+.q-why.ok .ic{color:var(--green)}
+.q-why.bad .ic{color:var(--red)}
+.q-why b{display:block;margin-bottom:2px}
+.q-foot{display:flex;justify-content:flex-end;margin-top:18px}
+.quiz-result{text-align:center}
+.res-ring{position:relative;width:170px;height:170px;margin:6px auto 14px}
+.res-ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.res-ring .rr-bg{stroke:var(--surface2)}
+.res-ring .rr-fg{stroke:url(#gradQ);transition:stroke-dashoffset 1.1s cubic-bezier(.2,.7,.2,1)}
+.res-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.res-center b{font-family:var(--f-mono);font-size:34px;font-weight:700}
+.res-center small{font-size:11px;font-weight:800;letter-spacing:.1em;color:var(--ink-soft)}
+.res-stats{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.res-verdict{font-size:15px;font-weight:800;margin-bottom:20px}
+.res-verdict.pass{color:#0b7a4e}
+.res-verdict.fail{color:var(--red)}
+.rev{text-align:left;margin:0 0 20px;border:1.5px solid var(--line);border-radius:15px;overflow:hidden}
+.rev summary{padding:13px 17px;font-weight:800;font-size:13.5px;cursor:pointer;background:var(--surface2);list-style:none;display:flex;align-items:center;gap:9px}
+.rev summary::after{content:"▾";margin-left:auto;transition:.2s}
+.rev[open] summary::after{transform:rotate(180deg)}
+.rev-body{padding:14px 17px;display:flex;flex-direction:column;gap:13px;max-height:300px;overflow-y:auto}
+.rev-row{display:flex;gap:11px;font-size:13px}
+.rev-row .ic{flex:none;margin-top:2px;width:18px;height:18px}
+.rev-row.ok .ic{color:var(--green)}
+.rev-row.bad .ic{color:var(--red)}
+.rev-row b{display:block;font-size:13px}
+.rev-row small{color:var(--ink-soft);display:block;font-size:12px}
+.rev-row .ra-bad{color:var(--red)}
+.rev-row .ra-ok{color:#0b7a4e}
+.res-btns{display:flex;justify-content:center;gap:11px;flex-wrap:wrap}
+.hw-task{padding:26px 28px;margin-bottom:26px;border-left:6px solid var(--magenta)}
+.hw-task-top{display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap;margin-bottom:16px}
+.hw-task-top .ic{width:28px;height:28px;color:var(--magenta);flex:none;margin-top:2px}
+.hw-task-top h3{font-family:var(--f-disp);font-size:1.08rem;font-weight:700;flex:1;min-width:240px;line-height:1.35}
+.hw-cols{display:grid;grid-template-columns:1.1fr .9fr;gap:22px}
+.req-list{list-style:none;display:flex;flex-direction:column;gap:9px}
+.req-list li{display:flex;gap:11px;align-items:flex-start;font-size:13.5px;font-weight:600}
+.req-ic{flex:none;width:22px;height:22px;border-radius:50%;border:2px solid var(--line);display:flex;align-items:center;justify-content:center;color:#fff;transition:.25s;margin-top:1px}
+.req-ic .ic{width:12px;height:12px;opacity:0}
+.req-list li.ok .req-ic{background:var(--green);border-color:var(--green)}
+.req-list li.ok .req-ic .ic{opacity:1}
+.req-list li.ok{color:#0b7a4e}
+.crit-table{width:100%;border-collapse:collapse;font-size:13px}
+.crit-table td{padding:8px 10px;border-bottom:1.5px dashed var(--line)}
+.crit-table td:last-child{text-align:right;font-family:var(--f-mono);font-weight:700;color:var(--violet)}
+.crit-table tr:last-child td{border-bottom:none;font-weight:800}
+.hw-extra{margin-top:16px;padding-top:14px;border-top:1.5px dashed var(--line);font-size:13px;color:var(--ink-soft)}
+.hw-extra b{color:var(--ink);display:flex;gap:7px;align-items:center;margin-bottom:6px}
+.hw-extra li{margin-left:18px;margin-bottom:3px}
+.builder-grid{display:grid;grid-template-columns:360px 1fr;gap:24px;align-items:start}
+.b-panel{position:sticky;top:calc(var(--nav-h) + 20px);max-height:calc(100vh - var(--nav-h) - 40px);overflow-y:auto;padding:22px}
+.b-sec{margin-bottom:18px}
+.b-sec>.tag{margin-bottom:10px;font-size:10px}
+.b-field{margin-bottom:10px}
+.b-field label{display:block;font-size:12px;font-weight:800;margin-bottom:5px;color:var(--ink-soft)}
+.b-field input[type=text]{width:100%;padding:10px 13px;border-radius:12px;border:1.5px solid var(--line);background:var(--surface);font-size:13.5px;font-weight:600;transition:.2s}
+.b-field input[type=text]:focus{border-color:var(--violet);outline:none;box-shadow:0 0 0 3px rgba(123,77,255,.14)}
+.seg{display:flex;gap:5px;background:var(--surface2);padding:4px;border-radius:13px}
+.seg button{flex:1;padding:8px 6px;border-radius:10px;font-weight:800;font-size:12px;color:var(--ink-soft);transition:.2s;display:flex;flex-direction:column;align-items:center;gap:4px}
+.seg button svg{width:26px;height:20px;stroke:currentColor;fill:none;stroke-width:1.6}
+.seg button.act{background:var(--surface);color:var(--blue-deep);box-shadow:0 4px 12px rgba(32,38,77,.13)}
+.pal-row{display:flex;gap:9px}
+.pal-btn{flex:1;height:38px;border-radius:11px;border:2.5px solid transparent;position:relative;transition:.2s;box-shadow:inset 0 0 0 1.5px rgba(32,38,77,.12)}
+.pal-btn:hover{transform:translateY(-2px)}
+.pal-btn.act{border-color:var(--ink);box-shadow:0 6px 14px rgba(32,38,77,.22)}
+.pal-btn.act::after{content:"✓";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;text-shadow:0 1px 4px rgba(0,0,0,.5)}
+.b-rules{max-height:218px;overflow-y:auto;display:flex;flex-direction:column;gap:6px;padding-right:6px}
+.b-rule{display:flex;gap:9px;align-items:flex-start;padding:8px 10px;border-radius:10px;border:1.5px solid var(--line);font-size:12px;font-weight:700;cursor:pointer;transition:.15s;background:var(--surface)}
+.b-rule:hover{border-color:var(--magenta)}
+.b-rule input{margin-top:2px;width:15px;height:15px;accent-color:var(--magenta);cursor:pointer;flex:none}
+.b-rule.checked{border-color:rgba(224,54,159,.4);background:rgba(224,54,159,.05)}
+.b-rule-count{font-family:var(--f-mono);font-size:11px;font-weight:700;color:var(--ink-soft);margin-top:7px}
+.b-rule-count.warn{color:var(--red)}
+.dens-row{display:flex;align-items:center;gap:12px}
+.dens-row input{flex:1}
+.dens-val{font-family:var(--f-mono);font-size:11px;font-weight:700;color:var(--violet);min-width:86px;text-align:right}
+.switch-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:7px 0;font-size:13px;font-weight:700}
+.switch{position:relative;width:40px;height:23px;flex:none}
+.switch input{position:absolute;opacity:0;inset:0;cursor:pointer;z-index:1}
+.switch i{position:absolute;inset:0;border-radius:999px;background:var(--line);transition:.2s}
+.switch i::after{content:"";position:absolute;top:3px;left:3px;width:17px;height:17px;border-radius:50%;background:#fff;box-shadow:0 2px 5px rgba(32,38,77,.3);transition:.2s}
+.switch input:checked+i{background:var(--green)}
+.switch input:checked+i::after{transform:translateX(17px)}
+.b-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.b-actions .btn{padding:11px 10px;font-size:12.5px}
+.b-actions .wide{grid-column:1/-1}
+.export-hint{font-size:11.5px;color:var(--red);font-weight:700;margin-top:8px}
+.ig-side{min-width:0}
+.ig-frame{position:relative;background:var(--surface);border:1.5px solid var(--line);border-radius:18px;padding:18px;box-shadow:var(--sh-lift)}
+.ig-frame::before,.ig-frame::after{content:"";position:absolute;width:86px;height:26px;background:rgba(242,164,19,.4);border:1px solid rgba(242,164,19,.35);top:-12px;transform:rotate(-4deg);border-radius:3px}
+.ig-frame::before{left:8%}
+.ig-frame::after{right:8%;transform:rotate(4deg)}
+#igPreview svg{width:100%;height:auto;display:block;border-radius:8px;box-shadow:0 4px 18px rgba(32,38,77,.12)}
+.ig-cap{display:flex;justify-content:space-between;gap:10px;margin-top:12px;font-size:11.5px;color:var(--ink-soft);font-family:var(--f-mono);flex-wrap:wrap}
+.hw-submit{display:flex;align-items:center;gap:12px;margin-top:18px;padding:16px 18px;border-radius:15px;background:var(--surface);border:1.5px solid var(--line);font-size:13.5px;font-weight:700;flex-wrap:wrap}
+.hw-submit input{width:19px;height:19px;accent-color:var(--green);cursor:pointer;flex:none}
+.hw-submit small{width:100%;color:var(--ink-soft);font-weight:600;font-size:12px}
+.hw-submit.ready{border-color:rgba(18,166,107,.5);background:#F4FCF8}
+#summary{padding:80px 0 60px}
+.sum-card{padding:32px 34px;text-align:center;background:linear-gradient(150deg,#FFFFFF,#F6F3FF 60%,#FDF0F8)}
+.sum-card h2{font-family:var(--f-disp);font-weight:900;font-size:clamp(1.3rem,2.6vw,1.9rem);margin-bottom:8px}
+.sum-card>p{color:var(--ink-soft);font-size:14.5px;max-width:520px;margin:0 auto 22px}
+.foot-pills{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin-bottom:26px}
+.f-pill{display:inline-flex;align-items:center;gap:7px;padding:8px 15px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);font-size:12.5px;font-weight:800;color:var(--ink-soft);transition:.3s}
+.f-pill .ic{width:15px;height:15px}
+.f-pill.done{border-color:rgba(18,166,107,.5);color:#0b7a4e;background:#F0FBF6}
+.sum-meta{font-family:var(--f-mono);font-size:12px;color:var(--ink-soft);margin-top:18px}
+footer{background:var(--ink);color:#C9CEE8;padding:34px 0;margin-top:40px}
+.foot-grid{display:flex;align-items:center;gap:18px;flex-wrap:wrap;font-size:12.5px}
+.foot-grid .logo b{color:#fff}
+.foot-grid .logo small{color:#8B92BC}
+.foot-links{display:flex;gap:16px;margin-left:auto;flex-wrap:wrap}
+.foot-links a{color:#C9CEE8;font-weight:700}
+.foot-links a:hover{color:#fff}
+.foot-note{width:100%;font-size:11px;color:#8B92BC;border-top:1px solid rgba(255,255,255,.12);padding-top:14px;margin-top:6px}
+#toTop{position:fixed;right:22px;bottom:22px;z-index:90;width:48px;height:48px;border-radius:15px;background:var(--grad-main);color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 12px 30px rgba(43,92,230,.4);opacity:0;pointer-events:none;transform:translateY(14px);transition:.3s}
+#toTop.show{opacity:1;pointer-events:auto;transform:none}
+#toTop:hover{transform:translateY(-3px)}
+.modal{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;padding:20px;opacity:0;transition:opacity .25s}
+.modal.show{opacity:1}
+.modal-scrim{position:absolute;inset:0;background:var(--scrim);backdrop-filter:blur(5px)}
+.modal-card{position:relative;width:min(560px,100%);max-height:86vh;overflow-y:auto;background:var(--overlay);border-radius:24px;padding:30px 32px;box-shadow:0 30px 80px rgba(32,38,77,.4);transform:translateY(16px) scale(.97);transition:transform .25s}
+.modal.show .modal-card{transform:none}
+.modal-close{position:absolute;top:16px;right:16px}
+.modal-card h3{font-family:var(--f-disp);font-size:1.2rem;font-weight:900;margin-bottom:6px;padding-right:40px}
+.modal-card .m-sub{font-size:13.5px;color:var(--ink-soft);margin-bottom:18px}
+.m-stage{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:13px;border:1.5px solid var(--line);margin-bottom:8px;font-size:13.5px;font-weight:700;background:var(--surface)}
+.m-stage .ic{flex:none}
+.m-stage.done .ic{color:var(--green)}
+.m-stage:not(.done) .ic{color:var(--line)}
+.m-stage a{margin-left:auto;font-size:12px;font-weight:800}
+.m-stats{display:flex;gap:9px;flex-wrap:wrap;margin:16px 0}
+.m-done{background:linear-gradient(110deg,#F0FBF6,#EAF9F1);border:1.5px solid rgba(18,166,107,.5);border-radius:15px;padding:16px;font-weight:800;color:#0b7a4e;font-size:14px;margin-bottom:14px;text-align:center}
+#toasts{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);z-index:300;display:flex;flex-direction:column;gap:9px;align-items:center;pointer-events:none;width:min(440px,92vw)}
+.toast{display:flex;align-items:center;gap:11px;background:var(--overlay);border:1.5px solid var(--line);border-left:5px solid var(--green);border-radius:14px;padding:12px 17px;font-size:13.5px;font-weight:700;box-shadow:var(--sh-lift);animation:toastIn .35s cubic-bezier(.2,.9,.3,1.2);max-width:100%}
+.toast .ic{color:var(--green);flex:none}
+.toast.out{animation:toastOut .3s forwards}
+@keyframes toastIn{from{opacity:0;transform:translateY(18px) scale(.94)}}
+@keyframes toastOut{to{opacity:0;transform:translateY(12px) scale(.95)}}
+#fx{position:fixed;inset:0;z-index:400;pointer-events:none}
+@media (max-width:1080px){
+  .hero-grid{grid-template-columns:1fr;gap:40px}
+  .hero-art{max-width:560px}
+  .route-grid{grid-template-columns:repeat(3,1fr)}
+  .warm-grid,.cool-grid{grid-template-columns:1fr}
+  .warm-side{position:static}
+  .acro-grid{grid-template-columns:1fr}
+  .acro-side{position:static}
+  .acro-list{flex-direction:row;overflow-x:auto;padding-bottom:10px}
+  .acro-item{min-width:225px}
+  .builder-grid{grid-template-columns:1fr}
+  .b-panel{position:static;max-height:none}
+}
+@media (max-width:820px){
+  .nav-links{display:none}
+  #menuBtn{display:inline-flex}
+  #soundBtn span{display:none}
+  #soundBtn{width:40px;padding:0}
+  .rules-grid{grid-template-columns:1fr 1fr}
+  .fa-cols,.hw-cols{grid-template-columns:1fr}
+  section{padding:70px 0}
+  .ck-grid{grid-template-columns:1fr}
+  .stop-steps{margin-left:0}
+}
+@media (max-width:600px){
+  .route-grid{grid-template-columns:1fr 1fr}
+  .rules-grid{grid-template-columns:1fr}
+  .flip{height:250px}
+  .player-top{flex-direction:column}
+  .player-info{width:100%}
+  .player{padding:20px}
+  .quiz-card{padding:24px 20px}
+  .acro-detail{padding:22px 18px}
+  .zone-row{grid-template-columns:96px 1fr 84px}
+  .fc2{display:none}
+  .float-chip{font-size:11px;padding:8px 11px}
+  .hero-cta .btn{flex:1;justify-content:center}
+  .modal-card{padding:24px 20px}
+  .pulse-card,.checklist-card,.fa-card,.hw-task{padding:20px}
+  .b-actions{grid-template-columns:1fr}
+  .ring-wrap{width:176px;height:176px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}
+  html{scroll-behavior:auto}
+  html.js .rv{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="gradHdr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2B5CE6"/><stop offset="1" stop-color="#E0369F"/></linearGradient>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 7.6-7 9-4-1.4-7-4.5-7-9V6z"/><path d="M9 11.5l2.2 2.2L15.5 9.5"/></symbol>
+    <symbol id="i-mat" viewBox="0 0 24 24"><rect x="3" y="9" width="18" height="7" rx="2"/><path d="M8 9v7M13 9v7M18 9v7"/></symbol>
+    <symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 3c1.5 3.5 6 5.5 6 10a6 6 0 0 1-12 0c0-3.5 2.5-5.5 4-7.5.8 1.5 2 2.5 2-2.5z"/><path d="M12 21a3.2 3.2 0 0 0 3.2-3.2c0-1.8-1.7-2.7-3.2-4.3-1.5 1.6-3.2 2.5-3.2 4.3A3.2 3.2 0 0 0 12 21z"/></symbol>
+    <symbol id="i-roll" viewBox="0 0 24 24"><path d="M19.5 13a7.5 7.5 0 1 1-7.5-8.5"/><path d="M12 1.5l3.5 3-3.5 3"/><circle cx="12" cy="13" r="1.6" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-stop" viewBox="0 0 24 24"><path d="M8 3h8l5 5v8l-5 5H8l-5-5V8z"/><path d="M12 8v5"/><circle cx="12" cy="16.4" r="1.1" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-cross" viewBox="0 0 24 24"><path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z"/></symbol>
+    <symbol id="i-pulse" viewBox="0 0 24 24"><path d="M2 12h4l2.5-6 4 12 2.5-6H22"/></symbol>
+    <symbol id="i-stairs" viewBox="0 0 24 24"><path d="M3 20h5v-5h5v-5h5V5h3"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><rect x="7" y="5" width="3.4" height="14" rx="1" fill="currentColor" stroke="none"/><rect x="13.6" y="5" width="3.4" height="14" rx="1" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-skip" viewBox="0 0 24 24"><path d="M6 5l8 7-8 7z" fill="currentColor" stroke="none"/><path d="M17.5 5v14"/></symbol>
+    <symbol id="i-reset" viewBox="0 0 24 24"><path d="M3 3v5h5"/><path d="M3.3 8A9 9 0 1 1 3 12"/></symbol>
+    <symbol id="i-sound" viewBox="0 0 24 24"><path d="M11 5L6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></symbol>
+    <symbol id="i-mute" viewBox="0 0 24 24"><path d="M11 5L6 9H3v6h3l5 4z"/><path d="M16 9l6 6M22 9l-6 6"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3L22 20H2z"/><path d="M12 9.5v4.5"/><circle cx="12" cy="17" r="1" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></symbol>
+    <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+    <symbol id="i-yt" viewBox="0 0 24 24"><rect x="2.5" y="6" width="19" height="12" rx="3.5"/><path d="M10.5 9.5v5l4.5-2.5z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.5 2"/></symbol>
+    <symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/></symbol>
+    <symbol id="i-wind" viewBox="0 0 24 24"><path d="M3 8h9.5a2.5 2.5 0 1 0-2.5-2.5"/><path d="M3 12h14.5a2.5 2.5 0 1 1-2.5 2.5"/><path d="M3 16h7a2 2 0 1 1-2 2"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.5-9.5-9A5.4 5.4 0 0 1 12 6.6 5.4 5.4 0 0 1 21.5 11c-2 4.5-9.5 9-9.5 9z"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M6 2h8l5 5v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z"/><path d="M14 2v5h5"/></symbol>
+    <symbol id="i-dice" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.2" cy="8.2" r="1.2" fill="currentColor" stroke="none"/><circle cx="15.8" cy="8.2" r="1.2" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.2" fill="currentColor" stroke="none"/><circle cx="8.2" cy="15.8" r="1.2" fill="currentColor" stroke="none"/><circle cx="15.8" cy="15.8" r="1.2" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-ext" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4L11 13"/><path d="M18 13v6a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 4 18V7A1.5 1.5 0 0 1 5.5 5.5H11"/></symbol>
+    <symbol id="i-brain" viewBox="0 0 24 24"><path d="M9.5 3A3.5 3.5 0 0 0 6 6.5c-2 .5-3 2-3 4 0 1.5.7 2.7 2 3.4-.3 2.6 1.5 4.6 4 4.6.4 1.4 1.5 2.5 3 2.5V3.5A3 3 0 0 0 9.5 3z"/><path d="M14.5 3A3.5 3.5 0 0 1 18 6.5c2 .5 3 2 3 4 0 1.5-.7 2.7-2 3.4.3 2.6-1.5 4.6-4 4.6-.4 1.4-1.5 2.5-3 2.5V3.5a3 3 0 0 1 2.5-.5z"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 2l2.2 6.8L21 11l-6.8 2.2L12 20l-2.2-6.8L3 11l6.8-2.2z"/></symbol>
+  </defs>
+</svg>
+
+<div class="bg-aurora" aria-hidden="true"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div></div>
+<div class="bg-grain" aria-hidden="true"></div>
+<div id="scrollBar" aria-hidden="true"></div>
+
+<header id="hdr">
+  <div class="nav-wrap">
+    <a class="logo" href="#hero" aria-label="На початок">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="12" cy="13" r="8" fill="none" stroke="#2B5CE6" stroke-width="3"/><circle cx="21" cy="13" r="8" fill="none" stroke="#E0369F" stroke-width="3"/><path d="M4 27h24" stroke="#20264D" stroke-width="3" stroke-linecap="round"/></svg>
+      <span><b>ГІМНАСТИКА·БЖД</b><small>МЕДКОЛЕДЖ · ОНЛАЙН</small></span>
+    </a>
+    <nav class="nav-links" aria-label="Розділи заняття">
+      <a href="#safety" data-nav="safety">Безпека</a>
+      <a href="#warmup" data-nav="warmup">Розминка</a>
+      <a href="#acro" data-nav="acro">Акробатика</a>
+      <a href="#cool" data-nav="cool">Заминка</a>
+      <a href="#quiz" data-nav="quiz">Тест</a>
+      <a href="#hw" data-nav="hw">Д/З</a>
+    </nav>
+    <div class="nav-right">
+      <button class="ibtn" id="soundBtn" aria-pressed="true" title="Звуки таймера та тесту: увімкнені">
+        <svg class="ic"><use id="soundUse" href="#i-sound"/></svg><span>Звук</span>
+      </button>
+      <button class="prog-btn" id="progBtn" title="Підсумок заняття">
+        <svg viewBox="0 0 26 26" aria-hidden="true"><circle class="pr-bg" cx="13" cy="13" r="10" fill="none" stroke-width="4"/><circle class="pr-fg" id="hdrProg" cx="13" cy="13" r="10" fill="none" stroke-width="4" stroke-linecap="round" stroke-dasharray="62.83" stroke-dashoffset="62.83"/></svg>
+        <span id="hdrProgText">0/6</span>
+      </button>
+      <button class="ibtn" id="menuBtn" aria-expanded="false" aria-label="Меню"><svg class="ic"><use href="#i-menu"/></svg></button>
+    </div>
+  </div>
+  <nav class="mobile-menu" id="mobileMenu" aria-label="Мобільне меню">
+    <a href="#safety" data-nav="safety">01 · Безпека</a>
+    <a href="#warmup" data-nav="warmup">02 · Розминка</a>
+    <a href="#acro" data-nav="acro">03 · Акробатика</a>
+    <a href="#cool" data-nav="cool">04 · Заминка</a>
+    <a href="#quiz" data-nav="quiz">05 · Тест</a>
+    <a href="#hw" data-nav="hw">06 · Домашнє завдання</a>
+  </nav>
+</header>
+
+<main>
+<section id="hero">
+  <div class="container">
+    <div class="hero-grid">
+      <div>
+        <span class="hero-tag rv"><span class="dot"></span>МЕДИЧНИЙ КОЛЕДЖ · ОНЛАЙН-ЗАНЯТТЯ · 45 ХВ</span>
+        <h1 class="rv" style="--d:.08s">БЖД на заняттях <span class="grad">гімнастикою</span><span class="h1-sub">Акробатичні вправи</span></h1>
+        <p class="lede rv" style="--d:.16s">Безпека життєдіяльності — не додаток до тренування, а його основа. За 45 хвилин: опануємо правила страховки, пройдемо розминку з таймером, розберемо 6 акробатичних елементів, зробимо заминку, складемо тест і створимо власну інфографіку.</p>
+        <div class="hero-chips rv stagger" style="--d:.22s">
+          <span class="chip"><svg class="ic"><use href="#i-shield"/></svg>Страховка — перш за все</span>
+          <span class="chip"><svg class="ic"><use href="#i-clock"/></svg>45 хвилин</span>
+          <span class="chip"><svg class="ic"><use href="#i-mat"/></svg>Килимок + 2×2 м</span>
+          <span class="chip"><svg class="ic"><use href="#i-drop"/></svg>Вода поруч</span>
+        </div>
+        <div class="hero-cta rv" style="--d:.3s">
+          <a class="btn btn-primary" href="#start">Почати заняття <svg class="ic"><use href="#i-arrow"/></svg></a>
+          <a class="btn btn-ghost" href="#quiz">Одразу до тесту</a>
+        </div>
+        <div class="hero-meta rv" style="--d:.36s">
+          <span>Викладач: <b>Ірина Мельник</b></span><span>Група: <b>МД-21</b></span><span>Кафедра фізичного виховання</span>
+        </div>
+      </div>
+      <div class="hero-art rv" style="--d:.2s">
+        <div data-px="0.05">
+          <div class="art-card">
+            <svg viewBox="0 0 520 430" role="img" aria-label="Гімнастка виконує рівновагу «ластівка» на килимку">
+              <defs>
+                <linearGradient id="gradRibbon" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2B5CE6"/><stop offset=".5" stop-color="#7B4DFF"/><stop offset="1" stop-color="#E0369F"/></linearGradient>
+                <radialGradient id="gradSun" cx=".5" cy=".45" r=".6"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".9"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></radialGradient>
+              </defs>
+              <circle cx="255" cy="200" r="165" fill="url(#gradSun)"/>
+              <path d="M-20 320 C 110 200, 230 420, 370 270 S 520 150, 560 240" fill="none" stroke="url(#gradRibbon)" stroke-width="13" stroke-linecap="round" opacity=".85"/>
+              <path d="M-20 320 C 110 200, 230 420, 370 270 S 520 150, 560 240" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 26" opacity=".9"><animate attributeName="stroke-dashoffset" from="0" to="-112" dur="4s" repeatCount="indefinite"/></path>
+              <path d="M395 0v72M448 0v56" stroke="#20264D" stroke-width="3" opacity=".5"/>
+              <circle cx="395" cy="94" r="22" fill="none" stroke="#F2A413" stroke-width="6"/>
+              <circle cx="448" cy="78" r="22" fill="none" stroke="#E0369F" stroke-width="6"/>
+              <rect x="120" y="308" width="280" height="18" rx="9" fill="rgba(43,92,230,.14)" stroke="#2B5CE6" stroke-width="2.5"/>
+              <ellipse cx="252" cy="330" rx="130" ry="8" fill="rgba(32,38,77,.07)"/>
+              <g stroke="#20264D" stroke-width="8" stroke-linecap="round" fill="none">
+                <path d="M232 214 L224 302"/><path d="M224 302 L210 302"/>
+                <path d="M232 214 L316 186"/><path d="M316 186 L330 180"/>
+                <path d="M232 214 L196 158"/>
+                <path d="M200 168 L142 150"/><path d="M200 168 L258 148"/>
+              </g>
+              <circle cx="188" cy="142" r="17" fill="#FAF6EF" stroke="#20264D" stroke-width="7"/>
+              <path d="M174 134 Q188 122 202 134" fill="none" stroke="#E0369F" stroke-width="5" stroke-linecap="round"/>
+              <path d="M96 96l4 12 12 4-12 4-4 12-4-12-12-4 12-4z" fill="#F2A413"/>
+              <path d="M436 210l3 9 9 3-9 3-3 9-3-9-9-3 9-3z" fill="#E0369F"/>
+              <path d="M330 60l3 9 9 3-9 3-3 9-3-9-9-3 9-3z" fill="#2B5CE6"/>
+              <path d="M70 250l3 9 9 3-9 3-3 9-3-9-9-3 9-3z" fill="#12A66B"/>
+            </svg>
+          </div>
+        </div>
+        <div data-px="-0.06"><div class="float-chip fc1"><svg class="ic"><use href="#i-shield"/></svg>0 травм — наша мета</div></div>
+        <div data-px="0.09"><div class="float-chip fc2"><svg class="ic"><use href="#i-roll"/></svg>6 акроелементів</div></div>
+        <div data-px="-0.04"><div class="float-chip fc3"><svg class="ic"><use href="#i-brain"/></svg>10 питань тесту</div></div>
+      </div>
+    </div>
+
+    <div class="route rv" style="--d:.15s">
+      <div class="route-head"><h2>Маршрут заняття — 6 етапів</h2><span>клікніть етап, щоб перейти · статус оновлюється наживо</span></div>
+      <div class="route-grid stagger" id="routeGrid">
+        <a class="route-card rv" href="#safety" data-stage="safety"><span class="rc-ic"><svg class="ic"><use href="#i-shield"/></svg></span><b>Безпека</b><small>01 · 7 ХВ</small><span class="rc-status">Очікує</span></a>
+        <a class="route-card rv" href="#warmup" data-stage="warmup"><span class="rc-ic"><svg class="ic"><use href="#i-flame"/></svg></span><b>Розминка</b><small>02 · 8 ХВ</small><span class="rc-status">Очікує</span></a>
+        <a class="route-card rv" href="#acro" data-stage="acro"><span class="rc-ic"><svg class="ic"><use href="#i-roll"/></svg></span><b>Акробатика</b><small>03 · 15 ХВ</small><span class="rc-status">Очікує</span></a>
+        <a class="route-card rv" href="#cool" data-stage="cool"><span class="rc-ic"><svg class="ic"><use href="#i-wind"/></svg></span><b>Заминка</b><small>04 · 5 ХВ</small><span class="rc-status">Очікує</span></a>
+        <a class="route-card rv" href="#quiz" data-stage="quiz"><span class="rc-ic"><svg class="ic"><use href="#i-brain"/></svg></span><b>Тест</b><small>05 · 5 ХВ</small><span class="rc-status">Очікує</span></a>
+        <a class="route-card rv" href="#hw" data-stage="hw"><span class="rc-ic"><svg class="ic"><use href="#i-file"/></svg></span><b>Д/З · інфографіка</b><small>06 · 5 ХВ</small><span class="rc-status">Очікує</span></a>
+      </div>
+      <div class="scroll-hint"><svg class="ic"><use href="#i-up"/></svg>Гортайте — починаємо з безпеки</div>
+    </div>
+  </div>
+</section>
+
+<svg class="divider" viewBox="0 0 1200 56" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="gd1" x1="0" x2="1"><stop offset="0" stop-color="#2B5CE6"/><stop offset=".5" stop-color="#E0369F"/><stop offset="1" stop-color="#F2A413"/></linearGradient></defs><path d="M0 30 C 200 6, 380 52, 600 30 S 1000 6, 1200 30" fill="none" stroke="url(#gd1)" stroke-width="4" opacity=".4" stroke-linecap="round"/></svg>
+
+<section id="safety" class="tint-amber">
+  <div class="container">
+    <div class="sec-head rv">
+      <span class="tag">01 · Теорія БЖД</span>
+      <h2>Правила безпеки на гімнастиці</h2>
+      <p>Акробатика травмує не складністю, а порушеннями правил. Спершу — чекліст простору, потім — шість золотих правил і практикум першої допомоги, як належить майбутнім медикам.</p>
+    </div>
+
+    <div class="checklist-card card rv" id="start">
+      <div class="ck-top">
+        <svg class="ic"><use href="#i-shield"/></svg>
+        <h3>Передстартовий чекліст безпеки</h3>
+        <span class="ck-count" id="ckCount">0/5</span>
+      </div>
+      <p class="ck-sub">Відмітьте всі пункти — це розблокує таймер розминки. Так само перевіряємо зал перед кожним заняттям.</p>
+      <div class="ck-grid stagger">
+        <label class="ck-item rv"><input type="checkbox" class="ck" data-i="0"><span class="ck-box"><svg class="ic"><use href="#i-check"/></svg></span>Вільна зона щонайменше 2×2 м, без гострих кутів і предметів</label>
+        <label class="ck-item rv"><input type="checkbox" class="ck" data-i="1"><span class="ck-box"><svg class="ic"><use href="#i-check"/></svg></span>Гімнастичний килимок лежить рівно і не ковзає</label>
+        <label class="ck-item rv"><input type="checkbox" class="ck" data-i="2"><span class="ck-box"><svg class="ic"><use href="#i-check"/></svg></span>Спортивна форма, волосся зібране, прикраси зняті</label>
+        <label class="ck-item rv"><input type="checkbox" class="ck" data-i="3"><span class="ck-box"><svg class="ic"><use href="#i-check"/></svg></span>Самопочуття добре: без болю, температури, запаморочення</label>
+        <label class="ck-item rv"><input type="checkbox" class="ck" data-i="4"><span class="ck-box"><svg class="ic"><use href="#i-check"/></svg></span>Вода поруч, телефон викладача / 103 — під рукою</label>
+      </div>
+      <p class="ck-note" id="ckNote"><svg class="ic"><use href="#i-lock"/></svg>Таймер розминки заблоковано, доки всі 5 пунктів не підтверджені.</p>
+    </div>
+
+    <div class="rules-grid stagger">
+      <div class="flip rv" style="--acc:#2B5CE6" tabindex="0" role="button" aria-label="Правило: страховка та допомога. Натисніть, щоб перегорнути">
+        <div class="flip-in">
+          <div class="flip-face flip-front"><span class="ff-ic"><svg class="ic"><use href="#i-shield"/></svg></span><b>Страховка та допомога</b><p>Жоден новий елемент — без страховки викладача або підготовленого партнера.</p><span class="flip-hint"><svg class="ic" style="width:14px;height:14px"><use href="#i-roll"/></svg>Деталі — на звороті</span></div>
+          <div class="flip-face flip-back thin-scroll"><b>Як це працює</b><ul><li>Страхуючий стоїть збоку від елемента, а не на траєкторії падіння.</li><li>Підтримка — за поперек і плече; при перекатах — за потилицю та стегно.</li><li>«Допомога» — активне проведення по руху, «страховка» — готовність підхопити.</li><li>Вдома самостійно — лише добре знайомі базові елементи.</li></ul></div>
+        </div>
+      </div>
+      <div class="flip rv" style="--acc:#E0369F" tabindex="0" role="button" aria-label="Правило: техніка безпечного падіння">
+        <div class="flip-in">
+          <div class="flip-face flip-front"><span class="ff-ic"><svg class="ic"><use href="#i-roll"/></svg></span><b>Безпечне падіння</b><p>Падаєш — групуйся! Перекат гасить швидкість, прямі руки та голова — ні.</p><span class="flip-hint"><svg class="ic" style="width:14px;height:14px"><use href="#i-roll"/></svg>Деталі — на звороті</span></div>
+          <div class="flip-face flip-back thin-scroll"><b>Техніка групування</b><ul><li>Підборіддя притиснути до грудей, спину округлити, коліна до плечей.</li><li>Падіння вперед — через перекат, а не на випрямлені руки.</li><li>Ніколи не приземляйтесь на голову чи тем’я — лише лопатки.</li><li>Відпрацьовуйте групування з присіду ще до перекатів.</li></ul></div>
+        </div>
+      </div>
+      <div class="flip rv" style="--acc:#F2A413" tabindex="0" role="button" aria-label="Правило: простір та інвентар">
+        <div class="flip-in">
+          <div class="flip-face flip-front"><span class="ff-ic"><svg class="ic"><use href="#i-mat"/></svg></span><b>Простір та інвентар</b><p>Килимок, що не ковзає, зона 2×2 м і жодних меблів на траєкторії.</p><span class="flip-hint"><svg class="ic" style="width:14px;height:14px"><use href="#i-roll"/></svg>Деталі — на звороті</span></div>
+          <div class="flip-face flip-back thin-scroll"><b>Перевірка місця</b><ul><li>Килимок суцільний, без щілин; підлога рівна й неслизька.</li><li>По периметру — мінімум 1 м вільного простору.</li><li>Приберіть стільці, кути меблів, дрібні предмети, дроти.</li><li>Освітлення достатнє, щоб бачити межі килимка.</li></ul></div>
+        </div>
+      </div>
+      <div class="flip rv" style="--acc:#12A66B" tabindex="0" role="button" aria-label="Правило: стан здоров'я">
+        <div class="flip-in">
+          <div class="flip-face flip-front"><span class="ff-ic"><svg class="ic"><use href="#i-cross"/></svg></span><b>Стан здоров’я</b><p>Медичний аспект БЖД: допуск, протипоказання та самоконтроль ЧСС.</p><span class="flip-hint"><svg class="ic" style="width:14px;height:14px"><use href="#i-roll"/></svg>Деталі — на звороті</span></div>
+          <div class="flip-face flip-back thin-scroll"><b>Пам’ятка медика</b><ul><li>Після травми — допуск лише лікаря, а не «коли перестало боліти».</li><li>Протипоказання: травми хребта, гіпертонія, вестибулярні розлади, гострі інфекції з температурою.</li><li>«Міст» і стійки — заборонені при болю в спині та шиї.</li><li>Контролюйте пульс: 10 секунд × 6 (калькулятор — нижче).</li></ul></div>
+        </div>
+      </div>
+      <div class="flip rv" style="--acc:#7B4DFF" tabindex="0" role="button" aria-label="Правило: від простого до складного">
+        <div class="flip-in">
+          <div class="flip-face flip-front"><span class="ff-ic"><svg class="ic"><use href="#i-stairs"/></svg></span><b>Від простого до складного</b><p>Розминка → підвідні вправи → елемент. Пропустити сходинку = ризик травми.</p><span class="flip-hint"><svg class="ic" style="width:14px;height:14px"><use href="#i-roll"/></svg>Деталі — на звороті</span></div>
+          <div class="flip-face flip-back thin-scroll"><b>Методична послідовність</b><ul><li>Без розминки 8–10 хв акробатика заборонена.</li><li>Кожен елемент розкладається на підвідні вправи.</li><li>Складне (сальто, стійки на руках) — лише в залі з викладачем.</li><li>Втома накопичується: складне робимо на початку основної частини.</li></ul></div>
+        </div>
+      </div>
+      <div class="flip rv" style="--acc:#E5484D" tabindex="0" role="button" aria-label="Правило: стоп-сигнали">
+        <div class="flip-in">
+          <div class="flip-face flip-front"><span class="ff-ic"><svg class="ic"><use href="#i-stop"/></svg></span><b>Сигнали «СТОП»</b><p>Біль, запаморочення, нудота — заняття припиняється негайно, без «дотерпіти».</p><span class="flip-hint"><svg class="ic" style="width:14px;height:14px"><use href="#i-roll"/></svg>Деталі — на звороті</span></div>
+          <div class="flip-face flip-back thin-scroll"><b>Червоні прапорці</b><ul><li>Гострий біль у суглобі, спині, шиї — стоп і огляд.</li><li>Запаморочення, потемніння в очах, шум у вухах — сісти/лягти.</li><li>Нудота після перекатів — пауза, вода, повідомити викладача.</li><li>Будь-який симптом — це інформація для лікаря, а не слабкість.</li></ul></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="stop-banner rv">
+      <span class="stop-ic"><svg class="ic"><use href="#i-stop"/></svg></span>
+      <div><h3>СТОП-СИГНАЛИ ПІД ЧАС ВПРАВИ</h3><p>Біль · запаморочення · нудота · потемніння в очах. Це не «розімнувся погано» — це сигнал організму, який медик має розпізнати першим.</p></div>
+      <div class="stop-steps"><span>1 · Припинити</span><span>2 · Сісти / лягти</span><span>3 · Повідомити</span><span>4 · Вода, спокій</span></div>
+    </div>
+
+    <div class="fa-card card rv">
+      <h3>Практикум першої допомоги</h3>
+      <p>Типові травми на гімнастиці та алгоритми дій. Оберіть випадок — це профільна частина для медколеджу.</p>
+      <div class="fa-tabs" role="tablist" aria-label="Види травм">
+        <button class="fa-tab act" role="tab" aria-selected="true" data-fa="0">Забій</button>
+        <button class="fa-tab" role="tab" aria-selected="false" data-fa="1">Розтягнення</button>
+        <button class="fa-tab" role="tab" aria-selected="false" data-fa="2">Вивих</button>
+        <button class="fa-tab" role="tab" aria-selected="false" data-fa="3">Струс мозку</button>
+      </div>
+      <div class="fa-panel" id="faPanel"></div>
+    </div>
+  </div>
+</section>
+
+<section id="warmup" class="tint-pink">
+  <div class="container">
+    <div class="sec-head rv">
+      <span class="tag">02 · Розминка · 8 хв</span>
+      <h2>Розминка: запускаємо організм безпечно</h2>
+      <p>Відео з YouTube — орієнтир темпу й амплітуди. Наш інтерактивний комплекс із таймером та анімованою фігурою адаптовано саме під акробатику: шия, плечі, спина, таз, ноги.</p>
+    </div>
+    <div class="warm-grid">
+      <div class="player card rv">
+        <div class="gate-bar" id="gateBar"><svg class="ic"><use id="gateUse" href="#i-lock"/></svg><span id="gateText">Спершу пройдіть <a href="#start">чекліст безпеки</a> — таймер розблокується автоматично.</span></div>
+        <div class="player-top">
+          <div class="fig-wrap">
+            <svg class="fig idle" id="figSvg" viewBox="0 0 200 240" aria-hidden="true">
+              <ellipse cx="100" cy="222" rx="48" ry="6" fill="rgba(32,38,77,.09)"/>
+              <g class="all" stroke="#20264D" stroke-width="7" stroke-linecap="round" fill="none">
+                <g class="lL"><path d="M100 140 L78 212"/><path d="M78 212 L66 212"/></g>
+                <g class="lR"><path d="M100 140 L122 212"/><path d="M122 212 L134 212"/></g>
+                <g class="upper">
+                  <path d="M100 68 L100 140"/>
+                  <g class="aL"><path d="M100 84 L58 120"/><circle cx="58" cy="120" r="4.5" fill="#20264D" stroke="none"/></g>
+                  <g class="aR"><path d="M100 84 L142 120"/><circle cx="142" cy="120" r="4.5" fill="#20264D" stroke="none"/></g>
+                  <g class="head">
+                    <circle cx="100" cy="52" r="16" fill="#FAF6EF" stroke-width="6"/>
+                    <path d="M86 46 Q100 35 114 46" stroke="#E0369F" stroke-width="5"/>
+                    <circle cx="106" cy="53" r="2.2" fill="#20264D" stroke="none"/>
+                  </g>
+                </g>
+              </g>
+            </svg>
+          </div>
+          <div class="ring-wrap">
+            <svg viewBox="0 0 200 200" aria-hidden="true">
+              <defs><linearGradient id="gradRing" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2B5CE6"/><stop offset=".5" stop-color="#7B4DFF"/><stop offset="1" stop-color="#E0369F"/></linearGradient></defs>
+              <circle class="ring-bg" cx="100" cy="100" r="86" fill="none" stroke-width="13"/>
+              <circle class="ring-fg" id="ringFg" cx="100" cy="100" r="86" fill="none" stroke-width="13" stroke-linecap="round" stroke-dasharray="540.35" stroke-dashoffset="540.35" transform="rotate(-90 100 100)"/>
+            </svg>
+            <div class="ring-center"><span class="time" id="ringTime">0:05</span><span class="ph" id="ringPhase">Готовність</span></div>
+          </div>
+          <div class="player-info">
+            <div class="p-phase" id="pPhase">Підготовка</div>
+            <div class="p-name" id="pName">Нахили та оберти голови</div>
+            <p class="p-cue" id="pCue">Натисніть «Старт» — 8 вправ, ~5,5 хв. Фігура показує рух.</p>
+            <div class="p-meta"><span id="pCount">Вправа 1/8</span><span id="pTotal">0:00 / 5:30</span></div>
+            <div class="p-bar"><i id="pOverall"></i></div>
+          </div>
+        </div>
+        <div class="player-ctrl">
+          <button class="btn btn-primary" id="btnStart" disabled><svg class="ic"><use id="startUse" href="#i-play"/></svg><span id="startLabel">Старт</span></button>
+          <button class="btn btn-ghost" id="btnSkip" disabled><svg class="ic"><use href="#i-skip"/></svg>Пропустити</button>
+          <button class="btn btn-ghost" id="btnReset" disabled><svg class="ic"><use href="#i-reset"/></svg>Скинути</button>
+        </div>
+        <div class="done-banner" id="doneBanner" hidden>
+          <svg class="ic"><use href="#i-check"/></svg>
+          <span>Розминку завершено! Пульс +30–40%, м’язи готові — можна до акробатики.</span>
+          <a class="btn btn-green btn-sm" href="#acro">Далі <svg class="ic" style="width:15px;height:15px"><use href="#i-arrow"/></svg></a>
+        </div>
+        <div class="ex-list" id="exList"></div>
+        <label class="alt-check"><input type="checkbox" id="altWarm" disabled>Я вже виконав(ла) розминку за відео — зарахувати етап</label>
+      </div>
+
+      <aside class="warm-side">
+        <div class="video-card card rv" style="--d:.1s">
+          <div class="vc-head"><svg class="ic"><use href="#i-yt"/></svg><div><b>Приклад розминки — YouTube</b><small>мобілізація всього тіла перед тренуванням</small></div></div>
+          <div class="yt-facade" data-video="UBMk30rjy0o" role="button" tabindex="0" aria-label="Відтворити відео-приклад розминки">
+            <img src="https://i.ytimg.com/vi/UBMk30rjy0o/hqdefault.jpg" alt="Прев’ю відео розминки" loading="lazy" onerror="this.remove()">
+            <div class="yt-play"><span><svg class="ic fill"><use href="#i-play"/></svg></span></div>
+            <span class="yt-badge">▶ Дивитись тут</span>
+          </div>
+          <div class="vc-links">
+            <a class="btn btn-soft btn-sm" href="https://www.youtube.com/watch?v=UBMk30rjy0o" target="_blank" rel="noopener"><svg class="ic" style="width:15px;height:15px"><use href="#i-ext"/></svg>Відкрити на YouTube</a>
+            <a class="btn btn-ghost btn-sm" href="https://www.youtube.com/results?search_query=розминка+перед+гімнастикою" target="_blank" rel="noopener">Підбірка розминок</a>
+          </div>
+          <p class="vc-note">Відео — приклад темпу. Якщо ролик недоступний, скористайтесь підбіркою або нашим таймером зліва.</p>
+        </div>
+        <div class="why-card card rv" style="--d:.18s">
+          <h4>Навіщо це організму</h4>
+          <div class="why-list">
+            <div><svg class="ic" style="color:var(--red)"><use href="#i-pulse"/></svg><div><b>ЧСС +30–40%</b><small>серце поступово виходить на робочий режим</small></div></div>
+            <div><svg class="ic" style="color:var(--amber)"><use href="#i-flame"/></svg><div><b>Температура м’язів ↑</b><small>еластичність зв’язок — головний захист від розтягнень</small></div></div>
+            <div><svg class="ic" style="color:var(--teal)"><use href="#i-drop"/></svg><div><b>Синовіальна рідина</b><small>суглоби «змащуються» перед амплітудними рухами</small></div></div>
+            <div><svg class="ic" style="color:var(--violet)"><use href="#i-brain"/></svg><div><b>Нервова активація</b><small>координація та рівновага для акробатики</small></div></div>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section id="acro" class="tint-blue">
+  <div class="container">
+    <div class="sec-head rv">
+      <span class="tag">03 · Основна частина · 15 хв</span>
+      <h2>Акробатичні вправи: техніка + страховка</h2>
+      <p>Шість елементів від базового до підвищеного. Для кожного — покрокова техніка, типові помилки та схема страховки. Опрацюйте всі шість, щоб зарахувати етап.</p>
+    </div>
+    <div class="acro-warn rv"><svg class="ic"><use href="#i-alert"/></svg><span><b>Важливо:</b> вдома виконуємо лише базові елементи на килимку. Сальто, стійки на руках і повне «колесо» — тільки в залі зі страховкою викладача.</span></div>
+    <div class="acro-grid">
+      <div class="acro-side rv">
+        <div class="acro-count"><span>ЕЛЕМЕНТИ</span><span>Опрацьовано: <b id="acroCount">0/6</b></span></div>
+        <div class="acro-list" id="acroList"></div>
+      </div>
+      <div class="acro-detail card rv" style="--d:.1s">
+        <div class="ad-top">
+          <h3 id="aName"></h3>
+          <div class="ad-nav">
+            <button class="ibtn" id="aPrev" aria-label="Попередній елемент"><svg class="ic" style="transform:rotate(180deg)"><use href="#i-arrow"/></svg></button>
+            <button class="ibtn" id="aNext" aria-label="Наступний елемент"><svg class="ic"><use href="#i-arrow"/></svg></button>
+          </div>
+        </div>
+        <div class="ad-badges" id="aBadges"></div>
+        <p class="ad-intro" id="aIntro"></p>
+        <div class="ad-tabs" role="tablist" aria-label="Аспект елемента">
+          <button class="ad-tab act" data-atab="tech" role="tab" aria-selected="true">Техніка</button>
+          <button class="ad-tab" data-atab="miss" role="tab" aria-selected="false">Типові помилки</button>
+          <button class="ad-tab" data-atab="spot" role="tab" aria-selected="false">Страховка</button>
+        </div>
+        <div class="ad-body" id="aBody"></div>
+        <div class="ad-med"><svg class="ic"><use href="#i-cross"/></svg><span id="aMed"></span></div>
+        <div class="ad-foot">
+          <button class="btn btn-studied" id="aStudied"><svg class="ic"><use href="#i-check"/></svg><span>Позначити як опрацьоване</span></button>
+          <span class="ad-hint">Етап зараховується після всіх 6 елементів</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="pulse-card card rv">
+      <div class="pulse-head"><svg class="ic"><use href="#i-heart"/></svg><h3>Медичний самоконтроль: пульсові зони</h3></div>
+      <p>Профільна вставка для медколеджу. ЧССмакс ≈ 220 − вік. Пересуньте повзунок — зони перерахуються наживо.</p>
+      <div class="age-row">
+        <label for="ageRange">Вік:</label>
+        <input type="range" id="ageRange" min="15" max="25" step="1" value="17">
+        <span class="hr-max" id="hrMax">ЧССмакс = 203</span>
+      </div>
+      <div class="zone-rows" id="zoneRows"></div>
+      <div class="pul-calc">
+        <label for="pul10">Пульс за 10 с:</label>
+        <input type="number" id="pul10" min="5" max="40" value="12">
+        <span class="pul-result" id="pulBpm">= 72 уд/хв</span>
+        <span class="pul-verdict" id="pulVerdict">Зона відновлення</span>
+        <span class="pul-advice" id="pulAdvice">Вимірюйте на променевій артерії одразу після навантаження. Після заминки ЧСС має повернутись до +10–15% від вихідної.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<svg class="divider" viewBox="0 0 1200 56" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="gd2" x1="0" x2="1"><stop offset="0" stop-color="#0E9BB5"/><stop offset="1" stop-color="#12A66B"/></linearGradient></defs><path d="M0 30 C 200 52, 420 6, 640 30 S 1020 52, 1200 26" fill="none" stroke="url(#gd2)" stroke-width="4" opacity=".4" stroke-linecap="round"/></svg>
+
+<section id="cool" class="tint-green">
+  <div class="container">
+    <div class="sec-head rv">
+      <span class="tag">04 · Заминка · 5 хв</span>
+      <h2>Заминка: повертаємо організм у спокій</h2>
+      <p>Різко зупинятись після акробатики небезпечно: кров «депо» у м’язах, запаморочення. Дихальний тренажер 4-4-6 і м’який стретч плавно знижують пульс.</p>
+    </div>
+    <div class="cool-grid">
+      <div class="breath-card card rv">
+        <h3>Дихальний тренажер «4 · 4 · 6»</h3>
+        <p>Вдих носом 4 с → пауза 4 с → повільний видих 6 с. Виконайте 4 цикли.</p>
+        <div class="br-stage">
+          <div class="br-dash"></div>
+          <div class="br-circle" id="brCircle"><span class="bp" id="brPhase">Готові?</span><span class="bc" id="brCount">—</span></div>
+        </div>
+        <div class="br-cycles" id="brCycles"><i></i><i></i><i></i><i></i></div>
+        <div class="br-meta" id="brMeta">ЦИКЛ 0/4 · ~56 СЕК</div>
+        <button class="btn btn-green" id="btnBreath"><svg class="ic"><use id="breathUse" href="#i-play"/></svg><span id="breathLabel">Почати дихання</span></button>
+        <div class="done-banner" id="coolBanner" hidden style="text-align:left">
+          <svg class="ic"><use href="#i-check"/></svg><span>Заминку виконано — пульс знижується. Час перевірити знання!</span>
+          <a class="btn btn-green btn-sm" href="#quiz">До тесту</a>
+        </div>
+        <label class="alt-check" style="justify-content:center"><input type="checkbox" id="altCool">Я виконав(ла) заминку за відео — зарахувати етап</label>
+      </div>
+      <div class="cool-side">
+        <div class="stretch-card card rv" style="--d:.08s">
+          <h4>Стретч після акробатики</h4>
+          <div class="stretch-list">
+            <div class="stretch-row"><svg class="ic"><use href="#i-wind"/></svg><b>Нахил уперед сидячи<small>спина довга, без ривків — задня поверхня стегна</small></b><span class="dur">30 с × 2</span></div>
+            <div class="stretch-row"><svg class="ic"><use href="#i-wind"/></svg><b>«Метелик»<small>стопи разом, коліна м’яко до підлоги — таз</small></b><span class="dur">30 с</span></div>
+            <div class="stretch-row"><svg class="ic"><use href="#i-wind"/></svg><b>Скрутка лежачи<small>компенсація після «моста», по 30 с на бік</small></b><span class="dur">30 с/бік</span></div>
+            <div class="stretch-row"><svg class="ic"><use href="#i-wind"/></svg><b>Поза дитини<small>сідниці до п’ят, руки вперед — розвантаження спини</small></b><span class="dur">40 с</span></div>
+            <div class="stretch-row"><svg class="ic"><use href="#i-wind"/></svg><b>М’який нахил голови вбік<small>після перекатів — лише власною вагою руки</small></b><span class="dur">20 с/бік</span></div>
+          </div>
+        </div>
+        <div class="video-card card rv" style="--d:.16s">
+          <div class="vc-head"><svg class="ic"><use href="#i-yt"/></svg><div><b>Приклад заминки — YouTube</b><small>спокійна йога-розтяжка для всього тіла</small></div></div>
+          <div class="yt-facade" data-video="v7AYKMP6rOE" role="button" tabindex="0" aria-label="Відтворити відео-приклад заминки">
+            <img src="https://i.ytimg.com/vi/v7AYKMP6rOE/hqdefault.jpg" alt="Прев’ю відео заминки" loading="lazy" onerror="this.remove()">
+            <div class="yt-play"><span><svg class="ic fill"><use href="#i-play"/></svg></span></div>
+            <span class="yt-badge">▶ Дивитись тут</span>
+          </div>
+          <div class="vc-links">
+            <a class="btn btn-soft btn-sm" href="https://www.youtube.com/watch?v=v7AYKMP6rOE" target="_blank" rel="noopener"><svg class="ic" style="width:15px;height:15px"><use href="#i-ext"/></svg>Відкрити на YouTube</a>
+            <a class="btn btn-ghost btn-sm" href="https://www.youtube.com/results?search_query=заминка+стретч+після+тренування" target="_blank" rel="noopener">Підбірка заминок</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="quiz" class="tint-violet">
+  <div class="container">
+    <div class="sec-head rv" style="margin-left:auto;margin-right:auto;text-align:center">
+      <span class="tag" style="justify-content:center">05 · Самоперевірка · 5 хв</span>
+      <h2>Тести для самоперевірки</h2>
+      <p>10 питань із поясненнями. Прохідний результат — 70%. Питання та варіанти перемішуються щоспроби.</p>
+    </div>
+    <div class="quiz-card card rv">
+      <div class="quiz-intro" id="quizIntro">
+        <div class="qi-ic"><svg class="ic"><use href="#i-brain"/></svg></div>
+        <h3>Готові перевірити себе?</h3>
+        <p>Після кожної відповіді — пояснення «чому так». Помилки не карають: вони показують, що перечитати.</p>
+        <div class="qi-chips">
+          <span class="chip"><svg class="ic"><use href="#i-clock"/></svg>~5 хвилин</span>
+          <span class="chip"><svg class="ic"><use href="#i-target"/></svg>Прохідний: 70%</span>
+          <span class="chip" id="quizBestChip" hidden><svg class="ic" style="color:var(--green)"><use href="#i-spark"/></svg><span id="quizBestText"></span></span>
+        </div>
+        <button class="btn btn-primary" id="btnQuizStart">Почати тест <svg class="ic"><use href="#i-arrow"/></svg></button>
+      </div>
+      <div id="quizPlay" hidden>
+        <div class="q-top"><span class="qn">Питання <b id="qNum">1</b>/10</span><span class="q-score" id="qScore">✓ 0</span></div>
+        <div class="q-dots" id="qDots"></div>
+        <div class="q-text" id="qText"></div>
+        <div class="q-opts" id="qOpts"></div>
+        <div class="q-why" id="qWhy" hidden aria-live="polite"><svg class="ic"><use id="qWhyUse" href="#i-check"/></svg><div><b id="qWhyTitle"></b><span id="qWhyText"></span></div></div>
+        <div class="q-foot"><button class="btn btn-primary" id="btnQNext" hidden>Далі <svg class="ic"><use href="#i-arrow"/></svg></button></div>
+      </div>
+      <div class="quiz-result" id="quizResult" hidden>
+        <div class="res-ring">
+          <svg viewBox="0 0 170 170"><defs><linearGradient id="gradQ" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2B5CE6"/><stop offset=".5" stop-color="#7B4DFF"/><stop offset="1" stop-color="#E0369F"/></linearGradient></defs>
+            <circle class="rr-bg" cx="85" cy="85" r="72" fill="none" stroke-width="13"/>
+            <circle class="rr-fg" id="resRing" cx="85" cy="85" r="72" fill="none" stroke-width="13" stroke-linecap="round" stroke-dasharray="452.39" stroke-dashoffset="452.39"/>
+          </svg>
+          <div class="res-center"><b id="resPct">0%</b><small>РЕЗУЛЬТАТ</small></div>
+        </div>
+        <div class="res-stats">
+          <span class="chip" id="resScore"></span>
+          <span class="chip" id="resGrade"></span>
+        </div>
+        <p class="res-verdict" id="resVerdict"></p>
+        <details class="rev" id="resReviewWrap"><summary id="resReviewSum">Розбір відповідей</summary><div class="rev-body thin-scroll" id="resReview"></div></details>
+        <div class="res-btns">
+          <button class="btn btn-primary" id="btnRetry"><svg class="ic"><use href="#i-reset"/></svg>Пройти ще раз</button>
+          <a class="btn btn-ghost" href="#safety">Повторити правила</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="hw" class="tint-amber">
+  <div class="container">
+    <div class="sec-head rv">
+      <span class="tag">06 · Домашнє завдання</span>
+      <h2>Створіть інфографіку «Безпека на гімнастиці»</h2>
+      <p>Обов’язкова творча частина: зберіть власну пам’ятку безпеки просто тут — у конструкторі — та збережіть її як SVG або PNG для здачі.</p>
+    </div>
+
+    <div class="hw-task card rv">
+      <div class="hw-task-top">
+        <svg class="ic"><use href="#i-file"/></svg>
+        <h3>Завдання: інфографіка-пам’ятка для першокурсників</h3>
+        <span class="chip" style="color:#8a5a00;border-color:rgba(242,164,19,.5);background:rgba(242,164,19,.1)"><svg class="ic"><use href="#i-clock"/></svg>До наступного заняття</span>
+      </div>
+      <div class="hw-cols">
+        <div>
+          <ul class="req-list" id="reqList">
+            <li data-req="meta"><span class="req-ic"><svg class="ic"><use href="#i-check"/></svg></span>Заповнені назва та автор (прізвище, група)</li>
+            <li data-req="rules"><span class="req-ic"><svg class="ic"><use href="#i-check"/></svg></span>Обрано щонайменше 5 правил безпеки</li>
+            <li data-req="file"><span class="req-ic"><svg class="ic"><use href="#i-check"/></svg></span>Інфографіку збережено (SVG або PNG)</li>
+            <li data-req="submit"><span class="req-ic"><svg class="ic"><use href="#i-check"/></svg></span>Роботу здано в Moodle / Google Classroom групи</li>
+          </ul>
+          <div class="hw-extra">
+            <b><svg class="ic" style="width:16px;height:16px;color:var(--violet)"><use href="#i-spark"/></svg>Додатково (за бажанням, +бали)</b>
+            <ul><li>Виписати 3 типові помилки перекату вперед із відеоприкладу.</li><li>Скласти власний комплекс розминки з 6 вправ для групи.</li></ul>
+          </div>
+        </div>
+        <div>
+          <table class="crit-table" aria-label="Критерії оцінювання">
+            <tr><td>Зміст і повнота правил</td><td>5 балів</td></tr>
+            <tr><td>Візуальна ясність, піктограми</td><td>4 бали</td></tr>
+            <tr><td>Грамотність та оформлення</td><td>3 бали</td></tr>
+            <tr><td>Разом</td><td>12 балів</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="builder-grid">
+      <div class="b-panel card rv thin-scroll" aria-label="Панель керування інфографікою">
+        <div class="b-sec">
+          <span class="tag">Текст</span>
+          <div class="b-field"><label for="bTitle">Назва інфографіки</label><input type="text" id="bTitle" maxlength="46" value="Безпека на гімнастиці"></div>
+          <div class="b-field"><label for="bAuthor">Автор (прізвище, група)</label><input type="text" id="bAuthor" maxlength="40" placeholder="Напр.: Паша К., МД-21"></div>
+        </div>
+        <div class="b-sec">
+          <span class="tag">Макет</span>
+          <div class="seg" id="bTpl" role="group" aria-label="Шаблон">
+            <button data-tpl="grid" class="act"><svg viewBox="0 0 26 20"><rect x="1" y="1" width="10" height="8" rx="2"/><rect x="15" y="1" width="10" height="8" rx="2"/><rect x="1" y="11" width="10" height="8" rx="2"/><rect x="15" y="11" width="10" height="8" rx="2"/></svg>Сітка</button>
+            <button data-tpl="ribbon"><svg viewBox="0 0 26 20"><rect x="1" y="1" width="20" height="5" rx="2"/><rect x="5" y="8" width="20" height="5" rx="2"/><rect x="1" y="15" width="20" height="4" rx="2"/></svg>Стрічка</button>
+            <button data-tpl="radial"><svg viewBox="0 0 26 20"><circle cx="13" cy="10" r="4"/><circle cx="4" cy="4" r="2"/><circle cx="22" cy="4" r="2"/><circle cx="4" cy="16" r="2"/><circle cx="22" cy="16" r="2"/></svg>Коло</button>
+          </div>
+        </div>
+        <div class="b-sec">
+          <span class="tag">Палітра</span>
+          <div class="pal-row" id="bPal" role="group" aria-label="Палітра">
+            <button class="pal-btn act" data-pal="aurora" title="Аврора" aria-label="Палітра Аврора" style="background:linear-gradient(100deg,#2B5CE6,#7B4DFF,#E0369F)"></button>
+            <button class="pal-btn" data-pal="medic" title="Медична" aria-label="Палітра Медична" style="background:linear-gradient(100deg,#0E9BB5,#12A66B)"></button>
+            <button class="pal-btn" data-pal="sunny" title="Сонячна" aria-label="Палітра Сонячна" style="background:linear-gradient(100deg,#F2A413,#E5484D)"></button>
+            <button class="pal-btn" data-pal="ink" title="Чорнило" aria-label="Палітра Чорнило" style="background:linear-gradient(100deg,#20264D,#2B5CE6)"></button>
+          </div>
+        </div>
+        <div class="b-sec">
+          <span class="tag">Правила</span>
+          <div class="b-rules thin-scroll" id="bRules"></div>
+          <div class="b-rule-count" id="bRuleCount">6/8 обрано · мінімум 5</div>
+        </div>
+        <div class="b-sec">
+          <span class="tag">Стиль</span>
+          <div class="dens-row"><input type="range" id="bDensity" min="0.85" max="1.15" step="0.01" value="1" aria-label="Щільність макета"><span class="dens-val" id="bDensityVal">Комфортна</span></div>
+          <div class="switch-row">Піктограми<label class="switch"><input type="checkbox" id="bIcons" checked><i></i></label></div>
+          <div class="switch-row">Нумерація правил<label class="switch"><input type="checkbox" id="bNumbers" checked><i></i></label></div>
+          <div class="switch-row">Візерунок фону<label class="switch"><input type="checkbox" id="bPattern" checked><i></i></label></div>
+          <div class="switch-row">Смуга «СТОП-сигнали»<label class="switch"><input type="checkbox" id="bStop" checked><i></i></label></div>
+        </div>
+        <div class="b-sec" style="margin-bottom:0">
+          <span class="tag">Дії</span>
+          <div class="b-actions">
+            <button class="btn btn-ghost btn-sm" id="btnBrReset"><svg class="ic" style="width:15px;height:15px"><use href="#i-reset"/></svg>Скинути</button>
+            <button class="btn btn-ghost btn-sm" id="btnBrRandom"><svg class="ic" style="width:15px;height:15px"><use href="#i-dice"/></svg>Випадково</button>
+            <button class="btn btn-primary btn-sm wide" id="btnSvg"><svg class="ic" style="width:15px;height:15px"><use href="#i-down"/></svg>Завантажити SVG</button>
+            <button class="btn btn-ink btn-sm wide" id="btnPng"><svg class="ic" style="width:15px;height:15px"><use href="#i-down"/></svg>Завантажити PNG</button>
+          </div>
+          <p class="export-hint" id="exportHint" hidden>Для збереження: назва + щонайменше 5 правил.</p>
+        </div>
+      </div>
+
+      <div class="ig-side rv" style="--d:.1s">
+        <div class="ig-frame"><div id="igPreview" aria-label="Попередній перегляд інфографіки" role="img"></div></div>
+        <div class="ig-cap"><span>ФОРМАТ A4 · 840×1188 · ОНОВЛЮЄТЬСЯ НАЖИВО</span><span id="igTplName">ШАБЛОН: СІТКА</span></div>
+        <div class="hw-submit" id="hwSubmitBox">
+          <input type="checkbox" id="hwSubmit" disabled>
+          <span>Я здав(ла) інфографіку в Moodle / Google Classroom групи</span>
+          <small id="hwSubmitHint">Спершу заповніть назву й автора, оберіть ≥5 правил і збережіть файл — тоді цей пункт стане активним.</small>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="summary">
+  <div class="container">
+    <div class="sum-card card rv">
+      <h2>Фінішна пряма заняття</h2>
+      <p>Коли всі шість етапів засвітяться зеленим — відкрийте підсумок: там ваш результат, орієнтовна оцінка та час роботи.</p>
+      <div class="foot-pills" id="footPills">
+        <span class="f-pill" data-stage="safety"><svg class="ic"><use href="#i-shield"/></svg>Безпека</span>
+        <span class="f-pill" data-stage="warmup"><svg class="ic"><use href="#i-flame"/></svg>Розминка</span>
+        <span class="f-pill" data-stage="acro"><svg class="ic"><use href="#i-roll"/></svg>Акробатика</span>
+        <span class="f-pill" data-stage="cool"><svg class="ic"><use href="#i-wind"/></svg>Заминка</span>
+        <span class="f-pill" data-stage="quiz"><svg class="ic"><use href="#i-brain"/></svg>Тест</span>
+        <span class="f-pill" data-stage="hw"><svg class="ic"><use href="#i-file"/></svg>Д/З</span>
+      </div>
+      <button class="btn btn-primary" id="btnSummary"><svg class="ic"><use href="#i-spark"/></svg>Підсумок заняття</button>
+      <div class="sum-meta">Час на сторінці: <span data-time>00:00</span> · прогрес зберігається у вашому браузері</div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="container foot-grid">
+    <a class="logo" href="#hero">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="12" cy="13" r="8" fill="none" stroke="#7B9BFF" stroke-width="3"/><circle cx="21" cy="13" r="8" fill="none" stroke="#F06FC0" stroke-width="3"/><path d="M4 27h24" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg>
+      <span><b>ГІМНАСТИКА·БЖД</b><small>МЕДИЧНИЙ КОЛЕДЖ</small></span>
+    </a>
+    <div class="foot-links">
+      <a href="#safety">Правила безпеки</a>
+      <a href="#quiz">Тест</a>
+      <a href="#hw">Інфографіка</a>
+      <a href="#" id="resetProg">Скинути прогрес</a>
+    </div>
+    <p class="foot-note">Кафедра фізичного виховання · навчальні матеріали мають ознайомчий характер. За болю чи травм — зверніться до лікаря; екстрена допомога — 103. © <span id="yearNow">2026</span> · світла тема · зроблено для онлайн-заняття групи МД-21.</p>
+  </div>
+</footer>
+
+<button id="toTop" aria-label="Нагору"><svg class="ic"><use href="#i-up"/></svg></button>
+
+<div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-scrim" id="modalScrim"></div>
+  <div class="modal-card thin-scroll">
+    <button class="ibtn modal-close" id="modalClose" aria-label="Закрити"><svg class="ic"><use href="#i-x"/></svg></button>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<div id="toasts" aria-live="polite"></div>
+<canvas id="fx" aria-hidden="true"></canvas>
+<noscript><div style="position:fixed;left:0;right:0;bottom:0;background:#E5484D;color:#fff;padding:12px;text-align:center;font-weight:700;z-index:999">Для таймерів, тесту та конструктора інфографіки увімкніть JavaScript.</div></noscript>
+
+<script>
+document.documentElement.classList.add('js');
+(function () {
+  'use strict';
+
+  /* ---------- helpers ---------- */
+  function $(s) { return document.querySelector(s); }
+  function $$(s) { return Array.prototype.slice.call(document.querySelectorAll(s)); }
+  function clamp(v, a, b) { return Math.min(b, Math.max(a, v)); }
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function fmt(sec) {
+    sec = Math.max(0, Math.round(sec));
+    return Math.floor(sec / 60) + ':' + String(sec % 60).padStart(2, '0');
+  }
+  function shuffle(arr) {
+    var a = arr.slice();
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+  function wrapWords(s, max) {
+    var words = String(s).split(/\s+/).filter(Boolean);
+    var lines = [], cur = '';
+    words.forEach(function (w) {
+      var t = cur ? cur + ' ' + w : w;
+      if (t.length <= max) { cur = t; }
+      else { if (cur) lines.push(cur); cur = w; }
+    });
+    if (cur) lines.push(cur);
+    return lines.length ? lines : [''];
+  }
+  var RM = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var LS = 'gym-bzh-lesson-v2';
+
+  /* ---------- data ---------- */
+  var EX = [
+    { n: 'Нахили та оберти голови', d: 30, c: 'ex-head', note: 'Повільно, без різких закидань назад' },
+    { n: 'Оберти плечима', d: 30, c: 'ex-shoulders', note: 'Амплітуда максимальна, шия розслаблена' },
+    { n: 'Махи та кола руками', d: 40, c: 'ex-arms', note: 'Поступово збільшуйте радіус кіл' },
+    { n: 'Нахили тулуба в боки', d: 40, c: 'ex-bend', note: 'Таз нерухомий, тягніться вгору-вбік' },
+    { n: 'Оберти тазом', d: 30, c: 'ex-hips', note: 'Коліна м’які, дихання рівне' },
+    { n: 'Випади на місці', d: 40, c: 'ex-lunge', note: 'Коліно не виходить за носок' },
+    { n: 'Присідання', d: 40, c: 'ex-squat', note: 'П’яти на підлозі, спина пряма' },
+    { n: 'Стрибки jumping jacks', d: 40, c: 'ex-jacks', note: 'Приземлення м’яке, на передню частину стопи' }
+  ];
+
+  var ACRO = [
+    { id: 'rollf', name: 'Перекат вперед (кульок)', lvl: 1, lvlName: 'Базовий', home: true,
+      intro: 'Головний елемент групування та основа безпечного падіння. З нього починається вся акробатика.',
+      steps: ['Упор присівши: долоні на килимок на ширині плечей, пальці вперед.', 'Підборіддя притиснути до грудей, погляд на живіт.', 'Відштовхнутися ногами, вагу перенести на руки.', 'Торкнутися килимка лопатками (не головою!), щільно згрупуватися.', 'Перекотитися через круглу спину в упор присівши.', 'Встати без опори руками — показник гарної техніки.'],
+      miss: ['Опора на тем’я або голову — небезпечно для шиї.', '«Плаский» перекат через пряму спину.', 'Коліна розведені в боки, групування розсипається.', 'Поспіх: відштовхування до того, як підборіддя зафіксоване.'],
+      spot: ['Партнер стоїть збоку на одному коліні.', 'Одна рука — під потилицю (допомагає тримати підборіддя), друга — під стегно.', 'Вдома: м’який килимок, контроль погляду на живіт, 3–5 повторів.'],
+      med: 'при будь-якому болю в шийному відділі — негайно припинити. Перекати протипоказані при свіжих травмах шиї.' },
+    { id: 'rollb', name: 'Перекат назад', lvl: 1, lvlName: 'Базовий', home: true,
+      intro: 'Вчить тримати групування в «зворотному» напрямку та готує плечовий пояс до стійок.',
+      steps: ['Упор присівши спиною до напрямку перекату, підборіддя до грудей.', 'Згрупуватися й перекотитися назад через круглу спину.', 'Долоні заздалегідь біля плечей, пальці до плечей — страховка шиї.', 'Не спиратися на голову: вага на лопатках і руках.', 'Повернутися в упор присівши, зберегти рівновагу.'],
+      miss: ['Голова закинута назад — перекат «ламається» об шию.', 'Лікті розведені в боки під час опори руками.', 'Перекіс через одне плече замість прямої лінії.'],
+      spot: ['Партнер збоку підтримує за поперек і таз, полегшуючи перекочування.', 'Вдома: слідкуйте, щоб долоні були біля плечей ДО перекату.'],
+      med: 'той самий контроль шийного відділу, що й у перекаті вперед. Запаморочення після серії — пауза та вимір пульсу.' },
+    { id: 'stand', name: 'Стійка на лопатках («берізка»)', lvl: 1, lvlName: 'Базовий', home: true,
+      intro: 'Статичний елемент рівноваги. Вчить відчувати вісь тіла та безпечно виходити з положення.',
+      steps: ['Лежачи на спині, долоні вздовж тулуба, ноги прямі.', 'Підняти ноги вгору, відірвати таз від килимка.', 'Підтримати поперек руками, лікті на ширині плечей.', 'Тулуб і ноги — одна вертикаль, носки відтягнуті.', 'Вихід: м’яким перекатом вперед у групування.'],
+      miss: ['Вага на шиї замість лопаток.', 'Лікті широко розведені — стійка «складається».', 'Зігнуті коліна та розслаблені стопи.', 'Різкий вихід падінням замість перекату.'],
+      spot: ['Партнер може притримати за гомілки, вирівнюючи вертикаль.', 'Вдома: біля стіни (п’яти торкаються опори) — безпечний варіант для навчання.'],
+      med: 'протипоказано при проблемах шийного відділу хребта та підвищеному артеріальному тиску.' },
+    { id: 'bridge', name: '«Міст» із положення лежачи', lvl: 2, lvlName: 'Середній', home: true,
+      intro: 'Розвиває гнучкість хребта та плечей. Обов’язкова компенсація після утримання — групування.',
+      steps: ['Лежачи на спині: стопи біля таза на ширині плечей, коліна зігнуті.', 'Долоні біля вух, пальці спрямовані до плечей.', 'Виштовхнути таз і груди вгору, випрямляючи руки.', 'Голова вільно між руками; вага на стопах і долонях.', 'Утримати 3–5 с, опуститися на лопатки.', 'Компенсація: обійняти коліна, м’яко покачатися.'],
+      miss: ['Стопи занадто далеко від таза — прогин іде в поперек.', 'Лікті «роз’їжджаються» в боки.', 'Затримка дихання в утриманні.', 'Різкий підйом без розминки спини й плечей.'],
+      spot: ['Партнер підкладає долоню під лопатку, страхуючи підйом.', 'Вдома: спершу «напівміст» (таз без випрямлення рук), 2–3 повтори, не більше.'],
+      med: 'заборонено при болю в попереку, спондильозі та інших патологіях хребта — без допуску лікаря не виконувати.' },
+    { id: 'swallow', name: 'Рівновага «ластівка»', lvl: 1, lvlName: 'Базовий', home: true,
+      intro: 'Елемент статичної рівноваги, що тренує вестибулярний апарат — критично важливий для акробатики.',
+      steps: ['Стоячи, руки в сторони, погляд у нерухому точку перед собою.', 'Нахил тулуба вперед, одночасно одна нога назад-вгору.', 'Тулуб і піднята нога — одна лінія, паралельно підлозі.', 'Опорна нога пряма, коліно «м’яке», стопа вчеплена в підлогу.', 'Утримати 10–15 с, плавно вийти, змінити ногу.'],
+      miss: ['Погляд «гуляє» — рівновага втрачається миттєво.', 'Кругла спина замість прямої лінії.', 'Поспіх: вхід у позу ривком.'],
+      spot: ['Виконуйте біля стіни або стільця — кінчиками пальців страхуйте себе.', 'Втрата рівноваги — крок уперед, а не падіння вбік.'],
+      med: 'при вестибулярних розладах утримання скоротити; запаморочення — стоп-сигнал заняття.' },
+    { id: 'wheel', name: 'Колесо (підвідні вправи)', lvl: 3, lvlName: 'Підвищений', home: false,
+      intro: 'Бічна ротація з почерговою опорою. Повне колесо — лише в залі! Вдома опрацьовуємо підвідні.',
+      steps: ['Підвідна 1: махи ногами вбік біля опори, тулуб нахиляється слідом.', 'Підвідна 2: «колесо» через складений килимок (низька перешкода).', 'Стійка боком до напрямку, руки вгору, випад першою ногою.', 'Долоні по черзі на одну лінію; ноги через розведення вгору.', 'Приземлення по черзі, боком у стійку — руки в сторони.'],
+      miss: ['Долоні ставляться не на одну лінію — обертання «збивається».', 'Зігнуті ноги та стопи — елемент втрачає форму.', 'Голова притиснута між руками; погляд має бути на долоні.'],
+      spot: ['Викладач стоїть за спиною, підтримує за таз із обох боків.', 'Самостійно вдома повне колесо ЗАБОРОНЕНО — лише підвідні махи.'],
+      med: 'навантаження на променево-зап’ястні суглоби — за болю в зап’ястках елемент відкласти та звернутися до лікаря.' }
+  ];
+
+  var QUESTIONS = [
+    { q: 'З чого обов’язково починається заняття гімнастикою?', o: ['З найскладнішого елемента, поки є сили', 'З розминки тривалістю 8–10 хвилин', 'Зі стрибків на максимальну висоту', 'З перевірки телефону'], c: 1, w: 'Розминка підвищує температуру м’язів і рухливість суглобів — це головна профілактика розтягнень і травм.' },
+    { q: 'Головна вимога під час вивчення нового акробатичного елемента:', o: ['Виконати швидко, поки не стало страшно', 'Страховка та допомога викладача або партнера', 'Заплющити очі для концентрації', 'Одразу пробувати змагальний варіант'], c: 1, w: 'Страхуючий готовий підхопити тіло на траєкторії падіння. Новий елемент без страховки — найчастіша причина травм.' },
+    { q: 'Під час перекату вперед підборіддя має бути:', o: ['Закинуте назад', 'Притиснуте до грудей', 'Повернуте вбік', 'Це не має значення'], c: 1, w: 'Групування із притиснутим підборіддям захищає шийний відділ: опора йде на лопатки, а не на голову.' },
+    { q: 'Раптове запаморочення під час вправи. Ваші дії:', o: ['Продовжити в повільнішому темпі', 'Зробити глибокий вдих і стрибнути', 'Негайно припинити, сісти або лягти, повідомити викладача', 'Струснути головою й продовжити'], c: 2, w: 'Запаморочення — стоп-сигнал: можливе перевантаження, падіння тиску або вестибулярна реакція. Продовжувати не можна.' },
+    { q: '«Міст» заборонено виконувати за наявності:', o: ['Болю чи травм у спині', 'Гарного настрою', 'Нової спортивної форми', 'М’якого килимка'], c: 0, w: 'Прогин навантажує хребет. Біль — ознака перевантаження або патології; без допуску лікаря елемент виключається.' },
+    { q: 'Що означає літера «C» у протоколі RICE при розтягненні?', o: ['Cold — холод', 'Compression — компресія, тиснуча пов’язка', 'Care — догляд', 'Call — виклик 103'], c: 1, w: 'RICE: Rest (спокій), Ice (холод), Compression (компресія), Elevation (підняття кінцівки). Перші 48 годин.' },
+    { q: 'Мінімальна безпечна вільна зона для акробатики вдома:', o: ['1×1 м', '2×2 м із гімнастичним килимком', 'Будь-яка, аби був килимок', 'Обов’язково 5×5 м'], c: 1, w: '2×2 м плюс запас по периметру дає простір для перекатів і безпечного виходу з елемента без ударів об меблі.' },
+    { q: 'Хто допускає до занять після травми?', o: ['Староста групи', 'Лікар', 'Самостійно, коли перестало боліти', 'Викладач без медичних документів'], c: 1, w: 'Зникнення болю не означає загоєння тканин. Допуск після травми — виключно медичне рішення.' },
+    { q: 'Пульс під час заминки повинен:', o: ['Зростати до максимуму', 'Поступово знижуватись до близьких до вихідних значень', 'Залишатись на піковому рівні', 'Різко коливатися'], c: 1, w: 'Заминка плавно повертає ЧСС і кровообіг до спокою. Різка зупинка спричиняє депонування крові та запаморочення.' },
+    { q: 'Який елемент НЕ можна виконувати вдома самостійно?', o: ['Перекат вперед на килимку', '«Ластівку» біля опори', 'Сальто', 'Стійку на лопатках на килимку'], c: 2, w: 'Сальто — лише в залі, з підготовкою, страховкою та відповідним обладнанням. Ціна помилки — травма хребта.' }
+  ];
+
+  var IG_RULES = [
+    { id: 'flame', t: 'Розминка 8–10 хв — обов’язкова', s: 'Розминка обов’язкова', cap: 'суглоби готові — травм менше' },
+    { id: 'mat', t: 'Килимок + вільна зона 2×2 м', s: 'Килимок + зона 2×2 м', cap: 'без меблів на траєкторії' },
+    { id: 'shield', t: 'Новий елемент — лише зі страховкою', s: 'Страховка на нове', cap: 'партнер збоку, рука готова' },
+    { id: 'roll', t: 'Падаєш — групуйся: підборіддя до грудей', s: 'Групуйся при падінні', cap: 'перекат гасить швидкість' },
+    { id: 'stop', t: 'Біль чи запаморочення — негайно СТОП', s: 'Біль — негайно СТОП', cap: 'сісти, вода, повідомити' },
+    { id: 'cross', t: 'Після травми — допуск лікаря', s: 'Допуск лікаря', cap: '«не болить» ≠ «загоїлось»' },
+    { id: 'pulse', t: 'Контролюй пульс: 10 секунд × 6', s: 'Пульс: 10 с × 6', cap: 'заминка повертає ЧСС' },
+    { id: 'stairs', t: 'Від простого до складного, без поспіху', s: 'Від простого — далі', cap: 'підвідні вправи — сходинки' }
+  ];
+
+  var PALS = {
+    aurora: { name: 'Аврора', bg: '#FDF9F2', band: ['#2B5CE6', '#7B4DFF', '#E0369F'], card: '#FFFFFF', ink: '#20264D', acc: '#2B5CE6', acc2: '#E0369F', line: '#E7DFCF', sub: '#5A607F' },
+    medic: { name: 'Медична', bg: '#F3FBF8', band: ['#0E9BB5', '#12A66B'], card: '#FFFFFF', ink: '#123B33', acc: '#0E9BB5', acc2: '#12A66B', line: '#D8EDE4', sub: '#4A6B62' },
+    sunny: { name: 'Сонячна', bg: '#FFF9EE', band: ['#F2A413', '#E5484D'], card: '#FFFFFF', ink: '#3A2A18', acc: '#E5484D', acc2: '#F2A413', line: '#F0E2C8', sub: '#7A6A50' },
+    ink: { name: 'Чорнило', bg: '#FFFFFF', band: ['#20264D', '#2B5CE6'], card: '#F6F4EE', ink: '#20264D', acc: '#20264D', acc2: '#E0369F', line: '#D9D4C8', sub: '#565B78' }
+  };
+
+  var FA = [
+    { steps: ['Припинити навантаження, забезпечити спокій ділянки.', 'Холод через тканину на 15–20 хвилин, перерви по 10 хв.', 'Тиснуча (не туга!) пов’язка для обмеження гематоми.', 'Підняти кінцівку вище рівня серця.', 'Спостереження: гематома, що росте, — до лікаря.'], no: 'Гріти, розтирати, масажувати перші 48 годин — це посилює кровотечу в тканинах.', call: 'Сильний біль, деформація, гематома швидко росте або забій голови / живота.' },
+    { steps: ['Спокій: припинити рухи в суглобі (Rest).', 'Холод 15–20 хв кожні 2–3 години першу добу (Ice).', 'Еластичний бинт — компресія без оніміння (Compression).', 'Підняте положення кінцівки (Elevation).', 'За потреби — знеболення та огляд лікаря.'], no: '«Розминати» суглоб, гріти, перевіряти амплітуду силою перші 48 годин.', call: 'Неможливо спертися на ногу, значний набряк, біль не вщухає у спокої.' },
+    { steps: ['Іммобілізувати кінцівку в тому положенні, в якому вона є.', 'Холод на ділянку суглоба через тканину.', 'Знеболення за потреби, спокій.', 'Транспортування до травмпункту / виклик 103.'], no: 'ВПРАВЛЯТИ ВИВИХ САМОСТІЙНО — можна пошкодити судини, нерви та зв’язки.', call: 'Деформація суглоба, оніміння кінцівки, блідість шкіри — негайно 103.' },
+    { steps: ['Негайно припинити заняття, покласти, голову трохи підняти.', 'Холод на голову через тканину.', 'Спокій, без екранів і фізнавантажень; спостереження 24 год.', 'Не залишати людину саму; повторні симптоми фіксувати.'], no: 'Повертати до занять того ж дня, давати знеболювальні без призначення лікаря.', call: '103 НЕГАЙНО: втрата свідомості, блювання, різний розмір зіниць, наростаючий головний біль.' }
+  ];
+
+  var ZONES = [
+    { n: 'Відновлення', lo: 0.4, hi: 0.5, c: '#0E9BB5' },
+    { n: 'Розминка', lo: 0.5, hi: 0.6, c: '#12A66B' },
+    { n: 'Основна', lo: 0.6, hi: 0.75, c: '#F2A413' },
+    { n: 'СТОП-зона', lo: 0.85, hi: 1, c: '#E5484D' }
+  ];
+
+  var STAGES = [
+    { id: 'safety', n: 'Безпека', href: '#safety', ic: 'i-shield' },
+    { id: 'warmup', n: 'Розминка', href: '#warmup', ic: 'i-flame' },
+    { id: 'acro', n: 'Акробатика', href: '#acro', ic: 'i-roll' },
+    { id: 'cool', n: 'Заминка', href: '#cool', ic: 'i-wind' },
+    { id: 'quiz', n: 'Тест', href: '#quiz', ic: 'i-brain' },
+    { id: 'hw', n: 'Домашнє завдання', href: '#hw', ic: 'i-file' }
+  ];
+
+  /* ---------- state ---------- */
+  var state = {
+    checklist: [false, false, false, false, false],
+    studied: {},
+    warmTimer: false, warmAlt: false,
+    coolBreath: false, coolAlt: false,
+    quizBest: 0,
+    hwExported: false, hwSubmitted: false,
+    sound: true,
+    title: 'Безпека на гімнастиці', author: ''
+  };
+  try {
+    var raw = localStorage.getItem(LS);
+    if (raw) {
+      var parsed = JSON.parse(raw);
+      Object.keys(state).forEach(function (k) { if (k in parsed) state[k] = parsed[k]; });
+    }
+  } catch (e) { /* приватний режим тощо */ }
+  function save() { try { localStorage.setItem(LS, JSON.stringify(state)); } catch (e) {} }
+
+  function stageDone(id) {
+    if (id === 'safety') return state.checklist.every(Boolean);
+    if (id === 'warmup') return state.warmTimer || state.warmAlt;
+    if (id === 'acro') return ACRO.every(function (a) { return state.studied[a.id]; });
+    if (id === 'cool') return state.coolBreath || state.coolAlt;
+    if (id === 'quiz') return state.quizBest >= 70;
+    if (id === 'hw') return state.hwSubmitted;
+    return false;
+  }
+  var prevStages = {};
+
+  /* ---------- sound ---------- */
+  var actx = null;
+  function ensureAudio() {
+    if (!state.sound) return;
+    try {
+      if (!actx) actx = new (window.AudioContext || window.webkitAudioContext)();
+      if (actx.state === 'suspended') actx.resume();
+    } catch (e) {}
+  }
+  function beep(f, d, type, g, delay) {
+    if (!state.sound || !actx) return;
+    try {
+      var t = actx.currentTime + (delay || 0);
+      var o = actx.createOscillator(), gn = actx.createGain();
+      o.type = type || 'sine'; o.frequency.value = f;
+      gn.gain.setValueAtTime(0.0001, t);
+      gn.gain.exponentialRampToValueAtTime(g || 0.055, t + 0.015);
+      gn.gain.exponentialRampToValueAtTime(0.0001, t + d);
+      o.connect(gn); gn.connect(actx.destination);
+      o.start(t); o.stop(t + d + 0.05);
+    } catch (e) {}
+  }
+  function sndWork() { beep(660, 0.09); beep(880, 0.13, 'sine', 0.055, 0.11); }
+  function sndPrep() { beep(520, 0.07, 'sine', 0.04); }
+  function sndDone() { beep(523, 0.12); beep(659, 0.12, 'sine', 0.055, 0.13); beep(784, 0.22, 'sine', 0.06, 0.26); }
+  function sndOk() { beep(740, 0.09); beep(988, 0.14, 'sine', 0.05, 0.1); }
+  function sndBad() { beep(196, 0.2, 'square', 0.035); }
+  function sndPop() { beep(880, 0.08, 'sine', 0.04); }
+
+  function syncSound() {
+    $('#soundUse').setAttribute('href', state.sound ? '#i-sound' : '#i-mute');
+    $('#soundBtn').classList.toggle('off', !state.sound);
+    $('#soundBtn').setAttribute('aria-pressed', String(state.sound));
+    $('#soundBtn').title = 'Звуки таймера та тесту: ' + (state.sound ? 'увімкнені' : 'вимкнені');
+  }
+  $('#soundBtn').addEventListener('click', function () {
+    state.sound = !state.sound; syncSound(); save();
+    if (state.sound) { ensureAudio(); sndPop(); }
+    toast(state.sound ? 'Звук увімкнено' : 'Звук вимкнено', 'i-sound');
+  });
+
+  /* ---------- toasts & confetti ---------- */
+  function toast(msg, icon) {
+    var box = $('#toasts');
+    while (box.children.length >= 3) box.firstChild.remove();
+    var t = document.createElement('div');
+    t.className = 'toast';
+    t.innerHTML = '<svg class="ic"><use href="#' + (icon || 'i-check') + '"/></svg><span>' + esc(msg) + '</span>';
+    box.appendChild(t);
+    setTimeout(function () { t.classList.add('out'); setTimeout(function () { t.remove(); }, 320); }, 3600);
+  }
+
+  var fx = $('#fx'), fctx = fx.getContext('2d'), parts = [], fxRun = false;
+  function fxSize() { fx.width = window.innerWidth; fx.height = window.innerHeight; }
+  fxSize(); window.addEventListener('resize', fxSize);
+  var FXC = ['#2B5CE6', '#7B4DFF', '#E0369F', '#F2A413', '#12A66B', '#0E9BB5'];
+  function burst(x, y, n) {
+    if (RM) return;
+    for (var i = 0; i < (n || 90); i++) {
+      var a = Math.random() * Math.PI * 2, v = 3 + Math.random() * 7;
+      parts.push({ x: x, y: y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 4, g: 0.22, r: Math.random() * Math.PI, vr: (Math.random() - 0.5) * 0.3, s: 4 + Math.random() * 5, c: FXC[i % FXC.length], l: 70 + Math.random() * 50, sh: Math.random() < 0.35 });
+    }
+    if (!fxRun) { fxRun = true; requestAnimationFrame(fxLoop); }
+  }
+  function burstAt(el, n) {
+    if (!el) return;
+    var r = el.getBoundingClientRect();
+    burst(r.left + r.width / 2, r.top + r.height / 2, n);
+  }
+  function fxLoop() {
+    fctx.clearRect(0, 0, fx.width, fx.height);
+    parts = parts.filter(function (p) { return p.l > 0 && p.y < fx.height + 30; });
+    parts.forEach(function (p) {
+      p.x += p.vx; p.y += p.vy; p.vy += p.g; p.vx *= 0.985; p.r += p.vr; p.l--;
+      fctx.save(); fctx.translate(p.x, p.y); fctx.rotate(p.r);
+      fctx.globalAlpha = clamp(p.l / 40, 0, 1); fctx.fillStyle = p.c;
+      if (p.sh) { fctx.beginPath(); fctx.arc(0, 0, p.s / 2, 0, 7); fctx.fill(); }
+      else fctx.fillRect(-p.s / 2, -p.s / 2, p.s, p.s * 0.62);
+      fctx.restore();
+    });
+    if (parts.length) requestAnimationFrame(fxLoop);
+    else { fxRun = false; fctx.clearRect(0, 0, fx.width, fx.height); }
+  }
+
+  /* ---------- progress ---------- */
+  function recompute(silent) {
+    var now = {}, cnt = 0;
+    STAGES.forEach(function (s) { now[s.id] = stageDone(s.id); if (now[s.id]) cnt++; });
+    $('#hdrProg').style.strokeDashoffset = (62.83 * (1 - cnt / 6)).toFixed(2);
+    $('#hdrProgText').textContent = cnt + '/6';
+    $$('#routeGrid .route-card').forEach(function (c) {
+      var d = now[c.dataset.stage];
+      c.classList.toggle('done', d);
+      c.querySelector('.rc-status').textContent = d ? 'Виконано ✓' : 'Очікує';
+    });
+    $$('#footPills .f-pill').forEach(function (p) { p.classList.toggle('done', now[p.dataset.stage]); });
+    $('#acroCount').textContent = ACRO.filter(function (a) { return state.studied[a.id]; }).length + '/6';
+    if (!silent) {
+      STAGES.forEach(function (s) {
+        if (now[s.id] && !prevStages[s.id]) { toast('Етап «' + s.n + '» виконано!', 'i-spark'); sndPop(); burstAt($('#progBtn'), 36); }
+      });
+      var newly = STAGES.some(function (s) { return !prevStages[s.id]; });
+      if (cnt === 6 && newly) {
+        setTimeout(function () { burst(window.innerWidth / 2, window.innerHeight * 0.3, 180); toast('Заняття завершено! Відкрийте підсумок 🎓', 'i-spark'); sndDone(); }, 450);
+      }
+    }
+    prevStages = now; save(); syncHw();
+    if (!$('#modal').hidden) buildModal();
+  }
+
+  /* ---------- checklist ---------- */
+  var cks = $$('.ck');
+  function syncChecklist() {
+    cks.forEach(function (c) {
+      c.checked = !!state.checklist[+c.dataset.i];
+      c.closest('.ck-item').classList.toggle('checked', c.checked);
+    });
+    var n = state.checklist.filter(Boolean).length, all = n === 5;
+    $('#ckCount').textContent = n + '/5';
+    $('#start').classList.toggle('ok', all);
+    $('#ckNote').innerHTML = all
+      ? '<svg class="ic"><use href="#i-check"/></svg>Простір перевірено — розминку розблоковано. Гарного тренування!'
+      : '<svg class="ic"><use href="#i-lock"/></svg>Таймер розминки заблоковано, доки всі 5 пунктів не підтверджені.';
+    var gb = $('#gateBar');
+    gb.classList.toggle('ok', all);
+    $('#gateUse').setAttribute('href', all ? '#i-check' : '#i-lock');
+    $('#gateText').innerHTML = all
+      ? 'Простір перевірено ✓ Таймер активний — починаймо!'
+      : 'Спершу пройдіть <a href="#start">чекліст безпеки</a> — таймер розблокується автоматично.';
+    $('#btnStart').disabled = !all;
+    $('#btnSkip').disabled = !all;
+    $('#btnReset').disabled = !all;
+    $('#altWarm').disabled = !all;
+    if (!all && P.running) pauseP();
+    return all;
+  }
+  cks.forEach(function (c) {
+    c.addEventListener('change', function () {
+      var was = state.checklist.every(Boolean);
+      state.checklist[+c.dataset.i] = c.checked;
+      var all = syncChecklist(); recompute();
+      if (all && !was) { toast('Розминку розблоковано!', 'i-check'); burstAt($('#start'), 50); }
+    });
+  });
+
+  /* ---------- flip cards & first aid ---------- */
+  $$('.flip').forEach(function (f) {
+    function flip() { f.classList.toggle('flipped'); }
+    f.addEventListener('click', flip);
+    f.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); flip(); } });
+  });
+  function renderFA(i) {
+    var d = FA[i];
+    $('#faPanel').innerHTML =
+      '<div class="fa-cols"><ol class="fa-steps">' +
+      d.steps.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') +
+      '</ol><div><div class="fa-no"><b><svg class="ic" style="width:15px;height:15px"><use href="#i-x"/></svg>НЕ МОЖНА</b>' + esc(d.no) + '</div>' +
+      '<div class="fa-103"><b><svg class="ic" style="width:15px;height:15px"><use href="#i-cross"/></svg>ВИКЛИКАТИ 103, ЯКЩО</b>' + esc(d.call) + '</div></div></div>';
+  }
+  $$('.fa-tab').forEach(function (b) {
+    b.addEventListener('click', function () {
+      $$('.fa-tab').forEach(function (x) { x.classList.remove('act'); x.setAttribute('aria-selected', 'false'); });
+      b.classList.add('act'); b.setAttribute('aria-selected', 'true');
+      renderFA(+b.dataset.fa);
+    });
+  });
+  renderFA(0);
+
+  /* ---------- youtube facades ---------- */
+  $$('.yt-facade').forEach(function (f) {
+    function load() {
+      if (f.dataset.loaded) return;
+      f.dataset.loaded = '1';
+      var id = f.dataset.video;
+      f.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0" title="Відео-приклад з YouTube" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>';
+    }
+    f.addEventListener('click', load);
+    f.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); load(); } });
+  });
+
+  /* ---------- warm-up player ---------- */
+  var steps = [];
+  EX.forEach(function (e, i) { steps.push({ t: 'prep', d: 5, ex: i }); steps.push({ t: 'work', d: e.d, ex: i }); });
+  var TOTAL = steps.reduce(function (a, s) { return a + s.d; }, 0);
+  var P = { si: 0, el: 0, running: false, done: false, iv: null, last: 0 };
+  var fig = $('#figSvg');
+
+  function setFig(cls) { fig.setAttribute('class', 'fig ' + cls + (P.running ? '' : ' paused')); }
+  function buildExList() {
+    $('#exList').innerHTML = EX.map(function (e, i) {
+      return '<button class="ex-row" data-ex="' + i + '"><span class="ex-num">' + (i + 1) + '</span><span class="ex-info"><b>' + esc(e.n) + '</b><small>' + esc(e.note) + '</small></span><span class="ex-dur">' + fmt(e.d) + '</span><svg class="ic ex-state"><use href="#i-check"/></svg></button>';
+    }).join('');
+    $$('#exList .ex-row').forEach(function (r) {
+      r.addEventListener('click', function () { if (!$('#btnStart').disabled) jumpP(+r.dataset.ex); });
+    });
+  }
+  function renderP() {
+    var st = steps[Math.min(P.si, steps.length - 1)];
+    var remain = P.done ? 0 : Math.max(0, st.d - P.el);
+    $('#ringTime').textContent = P.done ? '✓' : fmt(Math.ceil(remain));
+    $('#ringPhase').textContent = P.done ? 'Готово' : (st.t === 'prep' ? 'Приготуйтесь' : 'Вправа');
+    $('#ringFg').style.strokeDashoffset = (540.35 * (1 - (P.done ? 1 : P.el / st.d))).toFixed(1);
+    $('#pPhase').textContent = P.done ? 'Завершено' : (st.t === 'prep' ? 'Підготовка · 5 с' : 'Основний рух');
+    $('#pName').textContent = EX[st.ex].n;
+    $('#pCue').textContent = P.done ? 'М’язи розігріті, суглоби готові. Переходьте до акробатики.' : (st.t === 'prep' ? 'Наступна: ' + EX[st.ex].n + '. Прийміть вихідне положення.' : EX[st.ex].note);
+    $('#pCount').textContent = 'Вправа ' + (st.ex + 1) + '/8';
+    var before = 0;
+    for (var i = 0; i < P.si && i < steps.length; i++) before += steps[i].d;
+    var passed = P.done ? TOTAL : before + P.el;
+    $('#pTotal').textContent = fmt(passed) + ' / ' + fmt(TOTAL);
+    $('#pOverall').style.width = (passed / TOTAL * 100).toFixed(1) + '%';
+    $$('#exList .ex-row').forEach(function (r, i) {
+      r.classList.toggle('cur', !P.done && i === st.ex);
+      r.classList.toggle('done', P.done || i < st.ex);
+    });
+    $('#startUse').setAttribute('href', P.running ? '#i-pause' : '#i-play');
+    var label = 'Старт';
+    if (P.running) label = 'Пауза';
+    else if (P.done) label = 'Повторити';
+    else if (P.si > 0 || P.el > 0) label = 'Продовжити';
+    $('#startLabel').textContent = label;
+  }
+  function onStep(snd) {
+    var st = steps[P.si];
+    setFig(st.t === 'work' ? EX[st.ex].c : 'idle');
+    if (snd) { if (st.t === 'work') sndWork(); else sndPrep(); }
+  }
+  function tickP() {
+    var now = performance.now();
+    var dt = Math.min((now - P.last) / 1000, 1);
+    P.last = now; P.el += dt;
+    var advanced = false;
+    while (!P.done && P.el >= steps[P.si].d) {
+      P.el -= steps[P.si].d; P.si++;
+      if (P.si >= steps.length) { finishP(); return; }
+      advanced = true;
+    }
+    if (advanced) onStep(true);
+    renderP();
+  }
+  function startP() {
+    if ($('#btnStart').disabled) return;
+    ensureAudio();
+    if (P.done) resetP(true);
+    P.running = true; P.last = performance.now();
+    clearInterval(P.iv); P.iv = setInterval(tickP, 100);
+    onStep(false); renderP();
+  }
+  function pauseP() {
+    P.running = false; clearInterval(P.iv);
+    var st = steps[P.si];
+    setFig(st && st.t === 'work' ? EX[st.ex].c : 'idle');
+    renderP();
+  }
+  function resetP(quiet) {
+    clearInterval(P.iv);
+    P.si = 0; P.el = 0; P.running = false; P.done = false;
+    $('#doneBanner').hidden = true;
+    setFig('idle');
+    if (!quiet) renderP();
+  }
+  function skipP() {
+    if (P.done) return;
+    ensureAudio();
+    P.si++; P.el = 0;
+    if (P.si >= steps.length) { finishP(); return; }
+    onStep(true);
+    if (!P.running) P.last = performance.now();
+    renderP();
+  }
+  function jumpP(i) {
+    ensureAudio();
+    P.done = false; $('#doneBanner').hidden = true;
+    P.si = steps.findIndex(function (s) { return s.t === 'work' && s.ex === i; });
+    P.el = 0; P.last = performance.now();
+    onStep(true); renderP();
+  }
+  function finishP() {
+    clearInterval(P.iv);
+    P.running = false; P.done = true;
+    P.si = steps.length - 1; P.el = steps[P.si].d;
+    setFig('idle'); $('#doneBanner').hidden = false; renderP();
+    if (!state.warmTimer) { state.warmTimer = true; recompute(); }
+    sndDone(); burstAt($('.player'), 110); save();
+  }
+  $('#btnStart').addEventListener('click', function () { if (P.running) pauseP(); else startP(); });
+  $('#btnSkip').addEventListener('click', skipP);
+  $('#btnReset').addEventListener('click', function () { resetP(false); });
+  $('#altWarm').addEventListener('change', function (e) { state.warmAlt = e.target.checked; recompute(); });
+  buildExList();
+
+  /* ---------- acrobatics ---------- */
+  var curAcro = 0, curTab = 'tech';
+  function buildAcroList() {
+    $('#acroList').innerHTML = ACRO.map(function (a, i) {
+      var dots = [1, 2, 3].map(function (d) { return '<i class="' + (d <= a.lvl ? 'on' : '') + '"></i>'; }).join('');
+      return '<button class="acro-item" data-ai="' + i + '"><span class="ai-num">' + (i + 1) + '</span><span class="ai-body"><b>' + esc(a.name) + '</b><span class="ai-dots">' + dots + '</span></span><span class="ai-check"><svg class="ic"><use href="#i-check"/></svg></span></button>';
+    }).join('');
+    $$('#acroList .acro-item').forEach(function (b) {
+      b.addEventListener('click', function () { curAcro = +b.dataset.ai; curTab = 'tech'; renderAcro(); });
+    });
+  }
+  function renderAcro() {
+    var a = ACRO[curAcro];
+    $$('#acroList .acro-item').forEach(function (b, i) {
+      b.classList.toggle('act', i === curAcro);
+      b.classList.toggle('studied', !!state.studied[ACRO[i].id]);
+    });
+    $('#aName').textContent = a.name;
+    var lvlDots = ['●', '●●', '●●●'][a.lvl - 1];
+    $('#aBadges').innerHTML = '<span class="badge lvl">' + a.lvlName + ' · ' + lvlDots + '</span>' +
+      (a.home ? '<span class="badge home">Можна вдома на килимку</span>' : '<span class="badge gym">Лише в залі зі страховкою</span>');
+    $('#aIntro').textContent = a.intro;
+    $$('.ad-tab').forEach(function (t) {
+      var on = t.dataset.atab === curTab;
+      t.classList.toggle('act', on); t.setAttribute('aria-selected', String(on));
+    });
+    var html = '';
+    if (curTab === 'tech') html = '<ol class="steps">' + a.steps.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ol>';
+    if (curTab === 'miss') html = '<ul class="miss-list">' + a.miss.map(function (s) { return '<li><svg class="ic"><use href="#i-x"/></svg>' + esc(s) + '</li>'; }).join('') + '</ul>';
+    if (curTab === 'spot') html = '<ul class="spot-list">' + a.spot.map(function (s) { return '<li><svg class="ic"><use href="#i-shield"/></svg>' + esc(s) + '</li>'; }).join('') + '</ul>';
+    $('#aBody').innerHTML = html;
+    $('#aMed').innerHTML = '<b>Медколеджу:</b> ' + esc(a.med);
+    var st = !!state.studied[a.id];
+    $('#aStudied').classList.toggle('on', st);
+    $('#aStudied span').textContent = st ? 'Опрацьовано ✓' : 'Позначити як опрацьоване';
+    $('#acroCount').textContent = ACRO.filter(function (x) { return state.studied[x.id]; }).length + '/6';
+  }
+  $$('.ad-tab').forEach(function (t) { t.addEventListener('click', function () { curTab = t.dataset.atab; renderAcro(); }); });
+  $('#aPrev').addEventListener('click', function () { curAcro = (curAcro + ACRO.length - 1) % ACRO.length; curTab = 'tech'; renderAcro(); });
+  $('#aNext').addEventListener('click', function () { curAcro = (curAcro + 1) % ACRO.length; curTab = 'tech'; renderAcro(); });
+  $('#aStudied').addEventListener('click', function () {
+    var a = ACRO[curAcro];
+    state.studied[a.id] = !state.studied[a.id];
+    renderAcro(); recompute();
+  });
+  buildAcroList(); renderAcro();
+
+  /* ---------- pulse ---------- */
+  function renderZones() {
+    var age = +$('#ageRange').value, max = 220 - age;
+    $('#hrMax').textContent = 'ЧССмакс = ' + max;
+    $('#zoneRows').innerHTML = ZONES.map(function (z) {
+      var lo = Math.round(max * z.lo), hi = Math.round(max * z.hi);
+      return '<div class="zone-row"><span class="zl"><i style="background:' + z.c + '"></i>' + z.n + '</span><span class="zone-track"><i style="left:' + (z.lo * 100) + '%;width:' + ((z.hi - z.lo) * 100) + '%;background:' + z.c + '"></i></span><span class="zr">' + lo + '–' + hi + ' уд/хв</span></div>';
+    }).join('');
+    renderPul();
+  }
+  function renderPul() {
+    var age = +$('#ageRange').value, max = 220 - age;
+    var n = clamp(+$('#pul10').value || 0, 0, 60), bpm = n * 6, r = bpm / max;
+    $('#pulBpm').textContent = '= ' + bpm + ' уд/хв';
+    var txt, c, adv;
+    if (bpm < 40) { txt = 'Замало даних'; c = '#5A607F'; adv = 'Введіть кількість ударів за 10 секунд (зазвичай 10–30).'; }
+    else if (r < 0.5) { txt = 'Зона відновлення'; c = '#0E9BB5'; adv = 'Спокійний режим — так має бути після заминки та відпочинку.'; }
+    else if (r < 0.6) { txt = 'Зона розминки'; c = '#12A66B'; adv = 'Ідеально для розминки: організм виходить на робочий режим.'; }
+    else if (r < 0.75) { txt = 'Основна зона'; c = '#F2A413'; adv = 'Робочий пульс основної частини. Тримайте дихання рівномірним.'; }
+    else if (r < 0.85) { txt = 'Висока — обережно'; c = '#E07013'; adv = 'Для акробатики завелико: знизьте темп, довший відпочинок між елементами.'; }
+    else { txt = 'СТОП-зона!'; c = '#E5484D'; adv = 'Негайно припиніть навантаження, сядьте, дихайте повільно. Пульс не знижується 5 хв — зверніться по медичну допомогу.'; }
+    var v = $('#pulVerdict');
+    v.textContent = txt; v.style.background = c + '1c'; v.style.color = c;
+    $('#pulAdvice').textContent = adv + ' Вимірюйте на променевій артерії за 10 с × 6.';
+  }
+  $('#ageRange').addEventListener('input', renderZones);
+  $('#pul10').addEventListener('input', renderPul);
+  renderZones();
+
+  /* ---------- breathing ---------- */
+  var BR = { on: false, ph: 0, t: 0, cyc: 0, raf: null, last: 0 };
+  var PH = [{ n: 'Вдих…', d: 4 }, { n: 'Пауза', d: 4 }, { n: 'Видих…', d: 6 }];
+  var brCircle = $('#brCircle');
+  function ease(k) { return k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2; }
+  function brRender() {
+    var p = PH[BR.ph], k = clamp(BR.t / p.d, 0, 1), s = 1;
+    if (BR.ph === 0) s = 1 + 0.34 * ease(k);
+    else if (BR.ph === 1) s = 1.34 + Math.sin(BR.t * 4) * 0.012;
+    else s = 1.34 - 0.34 * ease(k);
+    if (!RM) brCircle.style.transform = 'scale(' + s.toFixed(3) + ')';
+    brCircle.style.background = BR.ph === 0
+      ? 'radial-gradient(circle at 34% 30%,#5FD4E8,#0E9BB5 60%,#12A66B)'
+      : BR.ph === 1
+        ? 'radial-gradient(circle at 34% 30%,#8FA8FF,#2B5CE6 60%,#7B4DFF)'
+        : 'radial-gradient(circle at 34% 30%,#6FE3B0,#12A66B 60%,#0E9BB5)';
+    $('#brPhase').textContent = p.n;
+    $('#brCount').textContent = Math.ceil(p.d - BR.t);
+    $('#brMeta').textContent = 'ЦИКЛ ' + BR.cyc + '/4 · ' + (BR.on ? 'ТРИВАЄ' : 'ПАУЗА');
+    $$('#brCycles i').forEach(function (d, i) { d.classList.toggle('on', i < BR.cyc); });
+  }
+  function brLoop(now) {
+    if (!BR.on) return;
+    var dt = Math.min((now - BR.last) / 1000, 0.2);
+    BR.last = now; BR.t += dt;
+    if (BR.t >= PH[BR.ph].d) {
+      BR.t = 0; BR.ph++;
+      if (BR.ph === 3) {
+        BR.ph = 0; BR.cyc++;
+        beep(659, 0.1, 'sine', 0.045);
+        if (BR.cyc >= 4) { brStop(true); return; }
+      } else {
+        beep(BR.ph === 1 ? 523 : 440, 0.07, 'sine', 0.035);
+      }
+    }
+    brRender();
+    BR.raf = requestAnimationFrame(brLoop);
+  }
+  function brStart() {
+    ensureAudio();
+    if (BR.cyc >= 4) { BR.cyc = 0; BR.ph = 0; BR.t = 0; }
+    BR.on = true; BR.last = performance.now();
+    $('#breathUse').setAttribute('href', '#i-pause');
+    $('#breathLabel').textContent = 'Пауза';
+    beep(523, 0.09, 'sine', 0.045);
+    BR.raf = requestAnimationFrame(brLoop);
+  }
+  function brStop(done) {
+    BR.on = false; cancelAnimationFrame(BR.raf);
+    $('#breathUse').setAttribute('href', '#i-play');
+    $('#breathLabel').textContent = done ? 'Ще раз' : (BR.cyc > 0 || BR.t > 0 ? 'Продовжити' : 'Почати дихання');
+    if (done) {
+      brCircle.style.transform = 'scale(1)';
+      $('#brPhase').textContent = 'Готово ✓';
+      $('#brCount').textContent = '4/4';
+      $('#brMeta').textContent = 'ЦИКЛ 4/4 · ЗАВЕРШЕНО';
+      $$('#brCycles i').forEach(function (d) { d.classList.add('on'); });
+      $('#coolBanner').hidden = false;
+      if (!state.coolBreath) { state.coolBreath = true; recompute(); }
+      sndDone(); burstAt($('.breath-card'), 100); save();
+    } else {
+      brRender();
+    }
+  }
+  $('#btnBreath').addEventListener('click', function () { if (BR.on) brStop(false); else brStart(); });
+  $('#altCool').addEventListener('change', function (e) {
+    state.coolAlt = e.target.checked;
+    $('#coolBanner').hidden = !(state.coolAlt || state.coolBreath);
+    recompute();
+  });
+
+  /* ---------- quiz ---------- */
+  var Q = { deck: [], i: 0, ok: 0, locked: false, answers: [] };
+  var LET = ['А', 'Б', 'В', 'Г'];
+  function startQuiz() {
+    ensureAudio();
+    Q.deck = shuffle(QUESTIONS).map(function (q) {
+      return { q: q.q, w: q.w, opts: shuffle(q.o.map(function (t, i) { return { t: t, ok: i === q.c }; })) };
+    });
+    Q.i = 0; Q.ok = 0; Q.answers = [];
+    $('#quizIntro').hidden = true; $('#quizResult').hidden = true; $('#quizPlay').hidden = false;
+    $('#qDots').innerHTML = Q.deck.map(function () { return '<i></i>'; }).join('');
+    renderQ();
+  }
+  function renderQ() {
+    var d = Q.deck[Q.i];
+    Q.locked = false;
+    $('#qNum').textContent = Q.i + 1;
+    $('#qScore').textContent = '✓ ' + Q.ok;
+    $('#qText').textContent = d.q;
+    $('#qWhy').hidden = true; $('#btnQNext').hidden = true;
+    $$('#qDots i').forEach(function (el, i) {
+      el.className = '';
+      var a = Q.answers[i];
+      if (a) el.classList.add(a.ok ? 'ok' : 'bad');
+      else if (i === Q.i) el.classList.add('cur');
+    });
+    $('#qOpts').innerHTML = d.opts.map(function (o, i) {
+      return '<button class="q-opt" data-oi="' + i + '"><span class="ql">' + LET[i] + '</span><span>' + esc(o.t) + '</span></button>';
+    }).join('');
+    $$('#qOpts .q-opt').forEach(function (b) { b.addEventListener('click', function () { choose(+b.dataset.oi); }); });
+  }
+  function choose(i) {
+    if (Q.locked) return;
+    Q.locked = true; ensureAudio();
+    var d = Q.deck[Q.i], ok = d.opts[i].ok;
+    var ci = d.opts.findIndex(function (o) { return o.ok; });
+    $$('#qOpts .q-opt').forEach(function (b, bi) {
+      b.disabled = true;
+      if (bi === ci) b.classList.add('ok');
+      else if (bi === i) b.classList.add('bad');
+    });
+    if (ok) { Q.ok++; sndOk(); } else sndBad();
+    Q.answers[Q.i] = { q: d.q, ok: ok, chosen: d.opts[i].t, right: d.opts[ci].t };
+    $('#qScore').textContent = '✓ ' + Q.ok;
+    $$('#qDots i')[Q.i].className = ok ? 'ok' : 'bad';
+    var w = $('#qWhy');
+    w.hidden = false; w.className = 'q-why ' + (ok ? 'ok' : 'bad');
+    $('#qWhyUse').setAttribute('href', ok ? '#i-check' : '#i-alert');
+    $('#qWhyTitle').textContent = ok ? 'Правильно!' : 'Не зовсім. Правильна відповідь: ' + d.opts[ci].t;
+    $('#qWhyText').textContent = d.w;
+    var nb = $('#btnQNext');
+    nb.hidden = false;
+    nb.innerHTML = (Q.i === Q.deck.length - 1 ? 'Результати' : 'Далі') + ' <svg class="ic"><use href="#i-arrow"/></svg>';
+  }
+  function nextQ() {
+    if (!Q.locked) return;
+    Q.i++;
+    if (Q.i < Q.deck.length) renderQ(); else showResult();
+  }
+  function showResult() {
+    $('#quizPlay').hidden = true; $('#quizResult').hidden = false;
+    var pct = Math.round(Q.ok / Q.deck.length * 100);
+    var grade = Math.round(Q.ok / Q.deck.length * 12);
+    $('#resPct').textContent = pct + '%';
+    $('#resScore').innerHTML = '<svg class="ic" style="width:15px;height:15px"><use href="#i-check"/></svg>' + Q.ok + ' / ' + Q.deck.length + ' правильних';
+    $('#resGrade').innerHTML = '<svg class="ic" style="width:15px;height:15px;color:var(--violet)"><use href="#i-spark"/></svg>Оцінка: ' + grade + '/12';
+    var pass = pct >= 70, v = $('#resVerdict');
+    v.className = 'res-verdict ' + (pass ? 'pass' : 'fail');
+    if (pass && pct >= 90) v.textContent = 'Блискуче! Правила БЖД — у вашій крові. Етап зараховано.';
+    else if (pass) v.textContent = 'Зараховано! Ще раз перегляньте пояснення до помилок.';
+    else v.textContent = 'Поки не зараховано (потрібно 70%). Перечитайте правила безпеки та спробуйте ще раз.';
+    requestAnimationFrame(function () {
+      requestAnimationFrame(function () { $('#resRing').style.strokeDashoffset = (452.39 * (1 - pct / 100)).toFixed(1); });
+    });
+    var errs = Q.answers.filter(function (a) { return !a.ok; }).length;
+    $('#resReviewSum').textContent = 'Розбір відповідей · помилок: ' + errs;
+    $('#resReview').innerHTML = Q.answers.map(function (a) {
+      var body = a.ok
+        ? '<small class="ra-ok">✓ ' + esc(a.right) + '</small>'
+        : '<small class="ra-bad">Ваша відповідь: ' + esc(a.chosen) + '</small><small class="ra-ok">Правильно: ' + esc(a.right) + '</small>';
+      return '<div class="rev-row ' + (a.ok ? 'ok' : 'bad') + '"><svg class="ic"><use href="#' + (a.ok ? 'i-check' : 'i-x') + '"/></svg><div><b>' + esc(a.q) + '</b>' + body + '</div></div>';
+    }).join('');
+    $('#resReviewWrap').open = errs > 0;
+    if (pct > state.quizBest) { state.quizBest = pct; syncQuizBest(); }
+    recompute();
+    if (pass) { sndDone(); burstAt($('.quiz-card'), 140); }
+    save();
+  }
+  function syncQuizBest() {
+    if (state.quizBest > 0) {
+      $('#quizBestChip').hidden = false;
+      $('#quizBestText').textContent = 'Найкращий результат: ' + state.quizBest + '%';
+    }
+  }
+  $('#btnQuizStart').addEventListener('click', startQuiz);
+  $('#btnRetry').addEventListener('click', startQuiz);
+  $('#btnQNext').addEventListener('click', nextQ);
+  document.addEventListener('keydown', function (e) {
+    if (/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
+    if (!$('#quizPlay').hidden) {
+      if (!Q.locked && ['1', '2', '3', '4'].indexOf(e.key) !== -1) choose(+e.key - 1);
+      else if (Q.locked && e.key === 'Enter') nextQ();
+    }
+  });
+
+  /* ---------- infographic builder ---------- */
+  var B = {
+    title: state.title, author: state.author,
+    tpl: 'grid', pal: 'aurora',
+    rules: {}, dens: 1,
+    icons: true, numbers: true, pattern: true, stop: true
+  };
+  IG_RULES.slice(0, 6).forEach(function (r) { B.rules[r.id] = true; });
+
+  var IG_PATHS = {
+    flame: '<path d="M32 6c3 9 15 14 15 27a15 15 0 0 1-30 0C17 24 26 20 32 6z"/><path d="M32 58a8 8 0 0 0 8-8c0-5-4-7-8-11-4 4-8 6-8 11a8 8 0 0 0 8 8z"/>',
+    mat: '<rect x="6" y="22" width="52" height="22" rx="6"/><path d="M20 22v22M32 22v22M44 22v22"/>',
+    shield: '<path d="M32 6l20 8v14c0 13-8.5 21-20 26-11.5-5-20-13-20-26V14z"/><path d="M22 32l7 7 13-13"/>',
+    roll: '<path d="M50 32A18 18 0 1 1 32 14"/><path d="M32 4l12 10-12 10"/><circle cx="32" cy="34" r="5" fill="COL" stroke="none"/>',
+    stop: '<path d="M22 6h20l16 16v20L42 58H22L6 42V22z"/><path d="M32 20v16"/><circle cx="32" cy="46" r="3.5" fill="COL" stroke="none"/>',
+    cross: '<path d="M26 8h12v18h18v12H38v18H26V38H8V26h18z"/>',
+    pulse: '<path d="M6 34h12l6-16 12 30 6-14h16"/>',
+    stairs: '<path d="M8 54h14V40h14V26h14V12h6"/>'
+  };
+  function igIcon(id, x, y, s, c) {
+    return '<g transform="translate(' + x + ' ' + y + ') scale(' + (s / 64).toFixed(3) + ')" fill="none" stroke="' + c + '" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">' + IG_PATHS[id].replace(/COL/g, c) + '</g>';
+  }
+  function igGym(x, y, s, c) {
+    return '<g transform="translate(' + x + ' ' + y + ') scale(' + s + ')" fill="none" stroke="' + c + '" stroke-width="6" stroke-linecap="round"><circle cx="30" cy="12" r="7"/><path d="M30 19L26 36M26 36L20 58M26 36L52 28M29 25L10 20M29 25L46 16"/></g>';
+  }
+  function selectedRules() { return IG_RULES.filter(function (r) { return B.rules[r.id]; }); }
+
+  function igRender(forExport) {
+    var p = PALS[B.pal], W = 840, H = 1188, d = B.dens;
+    var rules = selectedRules(), n = rules.length;
+    var bandH = 200, footH = 92, stopH = B.stop ? 64 : 0;
+    var y0 = 224, y1 = H - footH - stopH - 20, bodyH = y1 - y0;
+    var stops = p.band.map(function (c, i) {
+      var off = p.band.length === 1 ? 0 : i / (p.band.length - 1);
+      return '<stop offset="' + off + '" stop-color="' + c + '"/>';
+    }).join('');
+    var s = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 1188"' + (forExport ? ' width="840" height="1188"' : '') + ' font-family="Arial, Helvetica, sans-serif">';
+    s += '<defs><linearGradient id="ig-band" x1="0" y1="0" x2="1" y2="0">' + stops + '</linearGradient>';
+    s += '<pattern id="ig-dots" width="26" height="26" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.7" fill="' + p.ink + '" opacity="0.07"/></pattern></defs>';
+    s += '<rect width="840" height="1188" fill="' + p.bg + '"/>';
+    if (B.pattern) s += '<rect x="0" y="' + bandH + '" width="840" height="' + (H - bandH) + '" fill="url(#ig-dots)"/>';
+    s += '<rect width="840" height="' + bandH + '" fill="url(#ig-band)"/>';
+    s += '<path d="M0 176 C 150 148, 260 200, 430 172 S 720 146, 840 178" fill="none" stroke="#FFFFFF" stroke-width="9" opacity="0.3" stroke-linecap="round"/>';
+    s += '<path d="M700 0v34M754 0v22" stroke="#FFFFFF" stroke-width="4" opacity="0.55"/><circle cx="700" cy="56" r="22" fill="none" stroke="#FFFFFF" stroke-width="5" opacity="0.75"/><circle cx="754" cy="44" r="22" fill="none" stroke="#FFFFFF" stroke-width="5" opacity="0.55"/>';
+    s += igGym(636, 104, 1.05, 'rgba(255,255,255,0.85)');
+    s += '<text x="48" y="42" font-size="11.5" letter-spacing="3" fill="#FFFFFF" opacity="0.85" font-weight="bold">МЕДИЧНИЙ КОЛЕДЖ · ФІЗКУЛЬТУРА · БЖД</text>';
+    var title = B.title.trim() || 'Безпека на гімнастиці';
+    var size = 44, lines = wrapWords(title, 22);
+    [44, 38, 32, 28].forEach(function (sz) {
+      var l = wrapWords(title, Math.floor(560 / (sz * 0.6)));
+      if (l.length <= 2 && size === 44) { lines = l; size = sz; }
+      else if (l.length <= 2 && lines.length > 2) { lines = l; size = sz; }
+    });
+    lines = lines.slice(0, 2);
+    lines.forEach(function (ln, i) {
+      s += '<text x="48" y="' + (90 + i * Math.round(size * 1.14)) + '" font-size="' + size + '" font-weight="800" fill="#FFFFFF">' + esc(ln) + '</text>';
+    });
+    s += '<text x="48" y="' + (90 + (lines.length - 1) * Math.round(size * 1.14) + 30) + '" font-size="17" fill="#FFFFFF" opacity="0.92">Акробатичні вправи · пам’ятка безпеки</text>';
+
+    if (n === 0) {
+      s += '<text x="420" y="' + (y0 + bodyH / 2) + '" text-anchor="middle" font-size="22" fill="' + p.sub + '">Оберіть правила на панелі ліворуч</text>';
+    } else if (B.tpl === 'grid') {
+      var gap = Math.round(20 * d), rows = Math.ceil(n / 2);
+      var cw = (W - 96 - gap) / 2, ch = (bodyH - (rows - 1) * gap) / rows;
+      rules.forEach(function (r, i) {
+        var cx = 48 + (i % 2) * (cw + gap), cy = y0 + Math.floor(i / 2) * (ch + gap);
+        var pad = Math.round(22 * d), nr = Math.round(15 * d), ts = Math.round(19 * d), cs = Math.round(13 * d);
+        s += '<rect x="' + cx + '" y="' + cy + '" width="' + cw + '" height="' + ch + '" rx="18" fill="' + p.card + '" stroke="' + p.line + '" stroke-width="1.5"/>';
+        var ty = cy + pad + (B.numbers ? 2 * nr + Math.round(16 * d) : 8);
+        if (B.numbers) {
+          s += '<circle cx="' + (cx + pad + nr) + '" cy="' + (cy + pad + nr) + '" r="' + nr + '" fill="' + p.acc + '"/>';
+          s += '<text x="' + (cx + pad + nr) + '" y="' + (cy + pad + nr) + '" dy=".36em" text-anchor="middle" font-size="' + Math.round(15 * d) + '" font-weight="800" fill="#FFFFFF">' + (i + 1) + '</text>';
+        }
+        if (B.icons) s += igIcon(r.id, cx + cw - pad - 44, cy + pad - 4, 44, p.acc2);
+        var maxc = Math.floor((cw - 2 * pad - (B.icons ? 54 : 0)) / (ts * 0.58));
+        var tl = wrapWords(r.t, maxc).slice(0, 3);
+        tl.forEach(function (ln, li) {
+          s += '<text x="' + (cx + pad) + '" y="' + (ty + li * Math.round(ts * 1.28)) + '" font-size="' + ts + '" font-weight="800" fill="' + p.ink + '">' + esc(ln) + '</text>';
+        });
+        var ly = ty + tl.length * Math.round(ts * 1.28) + 2;
+        if (ly < cy + ch - 8) s += '<text x="' + (cx + pad) + '" y="' + ly + '" font-size="' + cs + '" fill="' + p.sub + '">' + esc(r.cap) + '</text>';
+      });
+    } else if (B.tpl === 'ribbon') {
+      var gap2 = Math.round(14 * d), ch2 = (bodyH - (n - 1) * gap2) / n, cw2 = W - 96 - 80;
+      var pts = rules.map(function (r, i) {
+        var cx = 48 + (i % 2 ? 80 : 0), cy = y0 + i * (ch2 + gap2);
+        return [cx + 34, cy + ch2 / 2];
+      });
+      s += '<path d="M' + pts.map(function (pt) { return pt[0] + ' ' + pt[1]; }).join(' L ') + '" fill="none" stroke="' + p.acc + '" stroke-width="2.5" stroke-dasharray="3 8" opacity="0.5"/>';
+      rules.forEach(function (r, i) {
+        var cx = 48 + (i % 2 ? 80 : 0), cy = y0 + i * (ch2 + gap2), mid = cy + ch2 / 2;
+        var nr = Math.round(17 * d), ts = Math.round(19 * d);
+        s += '<rect x="' + cx + '" y="' + cy + '" width="' + cw2 + '" height="' + ch2 + '" rx="16" fill="' + p.card + '" stroke="' + p.line + '" stroke-width="1.5"/>';
+        var tx = cx + 24;
+        if (B.numbers) {
+          s += '<circle cx="' + (cx + 34) + '" cy="' + mid + '" r="' + nr + '" fill="' + p.acc + '"/>';
+          s += '<text x="' + (cx + 34) + '" y="' + mid + '" dy=".36em" text-anchor="middle" font-size="' + Math.round(15 * d) + '" font-weight="800" fill="#FFFFFF">' + (i + 1) + '</text>';
+          tx = cx + 34 + nr + 18;
+        }
+        if (B.icons) s += igIcon(r.id, cx + cw2 - 56, mid - 16, 32, p.acc2);
+        var maxc = Math.floor((cw2 - (tx - cx) - (B.icons ? 70 : 24)) / (ts * 0.56));
+        var ln = wrapWords(r.t, maxc);
+        s += '<text x="' + tx + '" y="' + (mid - 4) + '" font-size="' + ts + '" font-weight="800" fill="' + p.ink + '">' + esc(ln[0]) + '</text>';
+        s += '<text x="' + tx + '" y="' + (mid + 16) + '" font-size="' + Math.round(12.5 * d) + '" fill="' + p.sub + '">' + esc(ln[1] ? ln[1] + ' · ' + r.cap : r.cap) + '</text>';
+      });
+    } else {
+      var cx3 = 420, cy3 = y0 + bodyH / 2, rx = 205, ry = Math.min(bodyH / 2 - 70, 330);
+      rules.forEach(function (r, i) {
+        var a = (-90 + i * 360 / n) * Math.PI / 180;
+        var px = cx3 + rx * Math.cos(a), py = cy3 + ry * Math.sin(a);
+        s += '<line x1="' + (cx3 + 92 * Math.cos(a)) + '" y1="' + (cy3 + 92 * Math.sin(a)) + '" x2="' + (px - 30 * Math.cos(a)) + '" y2="' + (py - 30 * Math.sin(a)) + '" stroke="' + p.acc + '" stroke-width="2.5" opacity="0.35"/>';
+        s += '<circle cx="' + px + '" cy="' + py + '" r="27" fill="' + p.card + '" stroke="' + p.acc + '" stroke-width="2.5"/>';
+        if (B.icons) s += igIcon(r.id, px - 15, py - 15, 30, p.acc2);
+        else s += '<text x="' + px + '" y="' + py + '" dy=".36em" text-anchor="middle" font-size="18" font-weight="800" fill="' + p.acc + '">' + (i + 1) + '</text>';
+        if (B.numbers && B.icons) {
+          s += '<circle cx="' + (px + 21) + '" cy="' + (py - 21) + '" r="10" fill="' + p.acc2 + '"/>';
+          s += '<text x="' + (px + 21) + '" y="' + (py - 21) + '" dy=".36em" text-anchor="middle" font-size="11" font-weight="800" fill="#FFFFFF">' + (i + 1) + '</text>';
+        }
+        var fs = Math.round(16 * d), lhw = wrapWords(r.s, 17).slice(0, 2), co = Math.cos(a);
+        var anchor, lx, ly;
+        if (co > 0.35) { anchor = 'start'; lx = px + 36; ly = py - ((lhw.length - 1) * 19) / 2 + 5; }
+        else if (co < -0.35) { anchor = 'end'; lx = px - 36; ly = py - ((lhw.length - 1) * 19) / 2 + 5; }
+        else { anchor = 'middle'; lx = px; ly = Math.sin(a) < 0 ? py - 42 - (lhw.length - 1) * 19 : py + 46; }
+        lhw.forEach(function (ln, li) {
+          s += '<text x="' + lx + '" y="' + (ly + li * 19) + '" text-anchor="' + anchor + '" font-size="' + fs + '" font-weight="800" fill="' + p.ink + '">' + esc(ln) + '</text>';
+        });
+      });
+      s += '<circle cx="' + cx3 + '" cy="' + cy3 + '" r="88" fill="url(#ig-band)"/>';
+      s += igGym(cx3 - 32, cy3 - 58, 1.05, '#FFFFFF');
+      s += '<text x="' + cx3 + '" y="' + (cy3 + 42) + '" text-anchor="middle" font-size="24" font-weight="800" fill="#FFFFFF">БЖД</text>';
+      s += '<text x="' + cx3 + '" y="' + (cy3 + 62) + '" text-anchor="middle" font-size="11" letter-spacing="2" fill="#FFFFFF" opacity="0.85">ПАМ’ЯТКА</text>';
+    }
+
+    if (B.stop) {
+      var sy = H - footH - 56 - 8;
+      s += '<rect x="0" y="' + sy + '" width="840" height="56" fill="#E5484D"/>';
+      s += '<g transform="translate(34 ' + (sy + 12) + ') scale(0.5)" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round">' + IG_PATHS.stop.replace(/COL/g, '#FFFFFF') + '</g>';
+      s += '<text x="86" y="' + (sy + 35) + '" font-size="16" font-weight="800" fill="#FFFFFF">СТОП-СИГНАЛИ: біль · запаморочення · нудота → негайно припинити</text>';
+    }
+    s += '<line x1="48" y1="' + (H - footH + 14) + '" x2="792" y2="' + (H - footH + 14) + '" stroke="' + p.line + '" stroke-width="2"/>';
+    s += '<text x="48" y="' + (H - footH + 46) + '" font-size="16" font-weight="800" fill="' + p.ink + '">Виконав(ла): ' + esc(B.author.trim() || '________________________') + '</text>';
+    s += '<text x="792" y="' + (H - footH + 46) + '" text-anchor="end" font-size="13" fill="' + p.sub + '">Медколедж · група МД-21</text>';
+    s += '<text x="48" y="' + (H - footH + 70) + '" font-size="11.5" fill="' + p.sub + '">Створено на онлайн-занятті з фізичної культури · БЖД на заняттях гімнастикою · ' + new Date().getFullYear() + '</text>';
+    s += '</svg>';
+    return s;
+  }
+  function igUpdate() { $('#igPreview').innerHTML = igRender(false); }
+
+  function buildRulesUI() {
+    $('#bRules').innerHTML = IG_RULES.map(function (r) {
+      return '<label class="b-rule' + (B.rules[r.id] ? ' checked' : '') + '"><input type="checkbox" data-rule="' + r.id + '"' + (B.rules[r.id] ? ' checked' : '') + '><span>' + esc(r.t) + '</span></label>';
+    }).join('');
+    $$('#bRules input').forEach(function (c) {
+      c.addEventListener('change', function () {
+        if (c.checked) B.rules[c.dataset.rule] = true; else delete B.rules[c.dataset.rule];
+        c.closest('.b-rule').classList.toggle('checked', c.checked);
+        syncBuilder(); igUpdate();
+      });
+    });
+  }
+  function syncBuilder() {
+    $('#bTitle').value = B.title;
+    $('#bAuthor').value = B.author;
+    $$('#bTpl button').forEach(function (b) { b.classList.toggle('act', b.dataset.tpl === B.tpl); });
+    $$('#bPal .pal-btn').forEach(function (b) { b.classList.toggle('act', b.dataset.pal === B.pal); });
+    $$('#bRules input').forEach(function (c) {
+      c.checked = !!B.rules[c.dataset.rule];
+      c.closest('.b-rule').classList.toggle('checked', c.checked);
+    });
+    $('#bDensity').value = B.dens;
+    $('#bDensityVal').textContent = B.dens < 0.93 ? 'Щільна' : B.dens > 1.07 ? 'Простора' : 'Комфортна';
+    $('#bIcons').checked = B.icons;
+    $('#bNumbers').checked = B.numbers;
+    $('#bPattern').checked = B.pattern;
+    $('#bStop').checked = B.stop;
+    var n = selectedRules().length, rc = $('#bRuleCount');
+    rc.textContent = n + '/8 обрано · мінімум 5';
+    rc.classList.toggle('warn', n < 5);
+    var can = B.title.trim().length > 0 && n >= 5;
+    $('#btnSvg').disabled = !can;
+    $('#btnPng').disabled = !can;
+    $('#exportHint').hidden = can;
+    var tplNames = { grid: 'СІТКА', ribbon: 'СТРІЧКА', radial: 'КОЛО' };
+    $('#igTplName').textContent = 'ШАБЛОН: ' + tplNames[B.tpl] + ' · ' + PALS[B.pal].name.toUpperCase();
+    syncHw();
+  }
+  $('#bTitle').addEventListener('input', function (e) { B.title = e.target.value; state.title = B.title; save(); syncBuilder(); igUpdate(); });
+  $('#bAuthor').addEventListener('input', function (e) { B.author = e.target.value; state.author = B.author; save(); syncBuilder(); igUpdate(); });
+  $$('#bTpl button').forEach(function (b) { b.addEventListener('click', function () { B.tpl = b.dataset.tpl; syncBuilder(); igUpdate(); }); });
+  $$('#bPal .pal-btn').forEach(function (b) { b.addEventListener('click', function () { B.pal = b.dataset.pal; syncBuilder(); igUpdate(); }); });
+  $('#bDensity').addEventListener('input', function (e) { B.dens = +e.target.value; syncBuilder(); igUpdate(); });
+  [['bIcons', 'icons'], ['bNumbers', 'numbers'], ['bPattern', 'pattern'], ['bStop', 'stop']].forEach(function (pair) {
+    $('#' + pair[0]).addEventListener('change', function (e) { B[pair[1]] = e.target.checked; syncBuilder(); igUpdate(); });
+  });
+  $('#btnBrReset').addEventListener('click', function () {
+    B.tpl = 'grid'; B.pal = 'aurora'; B.rules = {};
+    IG_RULES.slice(0, 6).forEach(function (r) { B.rules[r.id] = true; });
+    B.dens = 1; B.icons = true; B.numbers = true; B.pattern = true; B.stop = true;
+    syncBuilder(); igUpdate();
+    toast('Конструктор скинуто до типових налаштувань', 'i-reset');
+  });
+  $('#btnBrRandom').addEventListener('click', function () {
+    var tpls = ['grid', 'ribbon', 'radial'], pals = Object.keys(PALS);
+    B.tpl = tpls[Math.floor(Math.random() * 3)];
+    B.pal = pals[Math.floor(Math.random() * pals.length)];
+    var k = 5 + Math.floor(Math.random() * 4);
+    B.rules = {};
+    shuffle(IG_RULES).slice(0, k).forEach(function (r) { B.rules[r.id] = true; });
+    B.dens = +(0.85 + Math.random() * 0.3).toFixed(2);
+    B.icons = Math.random() < 0.85;
+    B.pattern = Math.random() < 0.7;
+    syncBuilder(); igUpdate(); sndPop();
+    toast('Згенеровано випадковий варіант — допрацюйте під себе', 'i-dice');
+  });
+  function download(blob, name) {
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob); a.download = name;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
+  }
+  function markExported() { if (!state.hwExported) { state.hwExported = true; recompute(); } save(); }
+  $('#btnSvg').addEventListener('click', function () {
+    download(new Blob([igRender(true)], { type: 'image/svg+xml;charset=utf-8' }), 'infografika-bezpeka-gimnastyka.svg');
+    markExported(); toast('SVG збережено ✓ Завантажте файл у Moodle', 'i-down'); sndOk();
+  });
+  $('#btnPng').addEventListener('click', function () {
+    var btn = $('#btnPng');
+    btn.disabled = true;
+    var img = new Image();
+    img.onload = function () {
+      try {
+        var cv = document.createElement('canvas');
+        cv.width = 1680; cv.height = 2376;
+        cv.getContext('2d').drawImage(img, 0, 0, 1680, 2376);
+        cv.toBlob(function (b) {
+          if (b) { download(b, 'infografika-bezpeka-gimnastyka.png'); markExported(); toast('PNG збережено ✓ Завантажте файл у Moodle', 'i-down'); sndOk(); }
+          else toast('Не вдалося створити PNG — збережіть SVG', 'i-alert');
+          btn.disabled = false; syncBuilder();
+        }, 'image/png');
+      } catch (e) { toast('PNG недоступний у цьому браузері — збережіть SVG', 'i-alert'); btn.disabled = false; syncBuilder(); }
+    };
+    img.onerror = function () { toast('Помилка PNG — скористайтесь SVG', 'i-alert'); btn.disabled = false; syncBuilder(); };
+    img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(igRender(true));
+  });
+  buildRulesUI(); syncBuilder(); igUpdate();
+
+  /* ---------- homework state ---------- */
+  function syncHw() {
+    var meta = B.title.trim().length > 0 && B.author.trim().length > 0;
+    var rulesOk = selectedRules().length >= 5;
+    var file = state.hwExported;
+    var ready = meta && rulesOk && file;
+    var map = { meta: meta, rules: rulesOk, file: file, submit: state.hwSubmitted };
+    $$('#reqList li').forEach(function (li) { li.classList.toggle('ok', !!map[li.dataset.req]); });
+    var cb = $('#hwSubmit');
+    cb.disabled = !ready; cb.checked = state.hwSubmitted;
+    $('#hwSubmitBox').classList.toggle('ready', ready || state.hwSubmitted);
+    $('#hwSubmitHint').textContent = state.hwSubmitted
+      ? 'Зараховано! Викладач перевірить роботу та виставить бали за критеріями.'
+      : ready
+        ? 'Файл готовий — здайте його в Moodle / Google Classroom і відмітьте цей пункт.'
+        : 'Спершу заповніть назву й автора, оберіть ≥5 правил і збережіть файл — тоді цей пункт стане активним.';
+  }
+  $('#hwSubmit').addEventListener('change', function (e) { state.hwSubmitted = e.target.checked; recompute(); });
+
+  /* ---------- modal ---------- */
+  var lastFocus = null;
+  function buildModal() {
+    var cnt = STAGES.filter(function (s) { return stageDone(s.id); }).length;
+    var all = cnt === 6;
+    var grade = Math.round(state.quizBest / 100 * 12);
+    var h = '<h3 id="modalTitle">' + (all ? 'Заняття завершено! 🎓' : 'Підсумок заняття') + '</h3>';
+    h += '<p class="m-sub">' + (all
+      ? 'Усі шість етапів виконано. Орієнтовна оцінка за тест: <b>' + grade + '/12</b>. Не забудьте здати інфографіку!'
+      : 'Виконано ' + cnt + ' із 6 етапів. Залишились:') + '</p>';
+    if (all) h += '<div class="m-done">БЖД засвоєно · розминка ✓ · акробатика ✓ · заминка ✓ · тест ' + state.quizBest + '% · інфографіка ✓</div>';
+    h += STAGES.map(function (s) {
+      var d = stageDone(s.id);
+      return '<div class="m-stage' + (d ? ' done' : '') + '"><svg class="ic"><use href="#' + (d ? 'i-check' : s.ic) + '"/></svg>' + s.n +
+        (d ? '<a style="color:#0b7a4e">виконано ✓</a>' : '<a href="' + s.href + '" data-goto>Перейти →</a>') + '</div>';
+    }).join('');
+    h += '<div class="m-stats"><span class="chip"><svg class="ic" style="width:15px;height:15px"><use href="#i-brain"/></svg>Тест: ' + state.quizBest + '%</span><span class="chip"><svg class="ic" style="width:15px;height:15px"><use href="#i-roll"/></svg>Елементи: ' + ACRO.filter(function (a) { return state.studied[a.id]; }).length + '/6</span><span class="chip"><svg class="ic" style="width:15px;height:15px"><use href="#i-clock"/></svg>Час: <span data-time>00:00</span></span></div>';
+    $('#modalBody').innerHTML = h;
+    $$('#modalBody [data-goto]').forEach(function (a) { a.addEventListener('click', closeModal); });
+    tickTime();
+  }
+  function openModal() {
+    lastFocus = document.activeElement;
+    buildModal();
+    var m = $('#modal');
+    m.hidden = false;
+    requestAnimationFrame(function () { m.classList.add('show'); });
+    $('#modalClose').focus();
+  }
+  function closeModal() {
+    var m = $('#modal');
+    m.classList.remove('show');
+    setTimeout(function () { m.hidden = true; if (lastFocus) lastFocus.focus(); }, 240);
+  }
+  $('#btnSummary').addEventListener('click', openModal);
+  $('#progBtn').addEventListener('click', openModal);
+  $('#modalClose').addEventListener('click', closeModal);
+  $('#modalScrim').addEventListener('click', closeModal);
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') {
+      if (!$('#modal').hidden) closeModal();
+      if ($('#mobileMenu').classList.contains('open')) toggleMenu(false);
+    }
+  });
+
+  /* ---------- reset progress ---------- */
+  var resetArm = false, resetT = null;
+  $('#resetProg').addEventListener('click', function (e) {
+    e.preventDefault();
+    var a = $('#resetProg');
+    if (!resetArm) {
+      resetArm = true;
+      a.textContent = 'Точно скинути? Натисніть ще раз';
+      a.style.color = '#F06FC0';
+      resetT = setTimeout(function () { resetArm = false; a.textContent = 'Скинути прогрес'; a.style.color = ''; }, 3200);
+      return;
+    }
+    clearTimeout(resetT);
+    try { localStorage.removeItem(LS); } catch (err) {}
+    location.reload();
+  });
+
+  /* ---------- time ---------- */
+  var pageStart = Date.now();
+  function tickTime() {
+    var s = Math.floor((Date.now() - pageStart) / 1000);
+    var t = String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
+    $$('[data-time]').forEach(function (el) { el.textContent = t; });
+  }
+  setInterval(tickTime, 1000);
+
+  /* ---------- scroll / nav ---------- */
+  var hdr = $('#hdr'), toTop = $('#toTop'), pxEls = $$('[data-px]');
+  var scrollTick = false;
+  function onScroll() {
+    if (scrollTick) return;
+    scrollTick = true;
+    requestAnimationFrame(function () {
+      var y = window.scrollY || 0;
+      var max = document.documentElement.scrollHeight - window.innerHeight;
+      $('#scrollBar').style.width = (max > 0 ? y / max * 100 : 0) + '%';
+      hdr.classList.toggle('scrolled', y > 8);
+      toTop.classList.toggle('show', y > 600);
+      if (!RM && y < window.innerHeight * 1.3) {
+        pxEls.forEach(function (el) {
+          el.style.transform = 'translate3d(0,' + (y * parseFloat(el.dataset.px)).toFixed(1) + 'px,0)';
+        });
+      }
+      scrollTick = false;
+    });
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+  toTop.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: RM ? 'auto' : 'smooth' }); });
+
+  var spy = new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) {
+      if (en.isIntersecting) {
+        var id = en.target.id;
+        $$('[data-nav]').forEach(function (a) { a.classList.toggle('act', a.dataset.nav === id); });
+      }
+    });
+  }, { rootMargin: '-40% 0px -55% 0px' });
+  ['safety', 'warmup', 'acro', 'cool', 'quiz', 'hw'].forEach(function (id) {
+    var el = document.getElementById(id);
+    if (el) spy.observe(el);
+  });
+
+  function toggleMenu(force) {
+    var m = $('#mobileMenu');
+    var open = force !== undefined ? force : !m.classList.contains('open');
+    m.classList.toggle('open', open);
+    $('#menuBtn').setAttribute('aria-expanded', String(open));
+  }
+  $('#menuBtn').addEventListener('click', function () { toggleMenu(); });
+  $$('#mobileMenu a').forEach(function (a) { a.addEventListener('click', function () { toggleMenu(false); }); });
+  document.addEventListener('click', function (e) {
+    if ($('#mobileMenu').classList.contains('open') && !hdr.contains(e.target)) toggleMenu(false);
+  });
+
+  /* ---------- reveal ---------- */
+  var rio = new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) {
+      if (en.isIntersecting) { en.target.classList.add('in'); rio.unobserve(en.target); }
+    });
+  }, { threshold: 0.12 });
+  $$('.rv').forEach(function (el) { rio.observe(el); });
+
+  /* ---------- restore ---------- */
+  $('#yearNow').textContent = new Date().getFullYear();
+  syncSound();
+  var gateOK = syncChecklist();
+  $('#altWarm').checked = state.warmAlt;
+  $('#altCool').checked = state.coolAlt;
+  if (state.warmTimer) {
+    P.done = true; P.si = steps.length - 1; P.el = steps[P.si].d;
+    $('#doneBanner').hidden = false;
+  }
+  setFig('idle'); renderP();
+  if (state.coolBreath || state.coolAlt) {
+    $('#coolBanner').hidden = false;
+    if (state.coolBreath) {
+      $('#brPhase').textContent = 'Готово ✓';
+      $('#brCount').textContent = '4/4';
+      $('#brMeta').textContent = 'ЦИКЛ 4/4 · ЗАВЕРШЕНО';
+      $$('#brCycles i').forEach(function (d) { d.classList.add('on'); });
+      $('#breathLabel').textContent = 'Ще раз';
+    }
+  }
+  B.title = state.title; B.author = state.author;
+  syncBuilder(); igUpdate();
+  syncQuizBest();
+  recompute(true);
+  tickTime();
+  if (gateOK && !state.warmTimer && !state.warmAlt) toast('Прогрес відновлено. Чекліст безпеки вже пройдено ✓', 'i-check');
+})();
+</script>
+</body>
+</html>
